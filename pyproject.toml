@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "validation-sampling"
+version = "0.1.0"
+license = {file = "LICENSE"}
+description = "FlipScout: volatility-guided parent-carry sampling for efficient validation in GEPA"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.urls]
+Repository = "https://github.com/velischrist/AI-optimizers-sampling-methods"
+Issues = "https://github.com/velischrist/AI-optimizers-sampling-methods/issues"
+
+[project.optional-dependencies]
+paper = ["matplotlib>=3.8,<4"]
+test = ["pytest>=8,<10"]
+replay = ["gepa @ git+https://github.com/gepa-ai/gepa.git@ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309"]
+live = ["gepa @ git+https://github.com/gepa-ai/gepa.git@ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309", "dspy==3.3.1", "python-dotenv>=1,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

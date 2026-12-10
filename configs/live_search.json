@@ -1,0 +1,41 @@
+{
+  "budget": 4000,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "arms": [
+    "full",
+    "race",
+    "volatility",
+    "hybrid"
+  ],
+  "task_lm": "openai/qwen3:8b",
+  "temperature": 0.6,
+  "max_tokens": 96,
+  "reflection_max_tokens": 1024,
+  "proposal_max_tokens": 192,
+  "lm_extra": {
+    "reasoning_effort": "none"
+  },
+  "max_proposals": 2000,
+  "reflection_minibatch_size": 3,
+  "audit_reps": 1,
+  "topup": 120,
+  "workers": {
+    "full": 4,
+    "race": 4,
+    "volatility": 8,
+    "hybrid": 8
+  },
+  "race": {
+    "z": 1.0,
+    "close_delta": 0.02,
+    "min_items": 20,
+    "block": 10,
+    "warmup": 1,
+    "confirm": true
+  }
+}

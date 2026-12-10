@@ -1,0 +1,13 @@
+{
+  "amendment": 6,
+  "date": "2026-12-09",
+  "timing": "All 20 search endpoints locked; zero held-out requests or scores observed.",
+  "search_charged_usd": 16.41477563500001,
+  "remaining_authorized_usd": 3.48522436499999,
+  "unique_prompts_including_initial": 21,
+  "audit_repeats_before": 2,
+  "audit_repeats_after": 1,
+  "reason": "A two-pass audit is estimated near the entire remaining allowance after accounting for actual priority-tier framing and mean output tokens, leaving effectively no reserve for conservative in-flight reservations or retries. One uniform complete pass protects the approved ceiling and preserves all methods, seeds, and examples.",
+  "unchanged": "Search endpoints and policies, 300 test examples, exact-hash shared audit, strict $19.90 total ceiling and $50 project ceiling.",
+  "limitation": "One test rollout per cell retains more execution noise than the originally planned two."
+}

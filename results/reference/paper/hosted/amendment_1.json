@@ -1,0 +1,12 @@
+{
+  "amendment": 1,
+  "reason": "Upstream HTTP 429 before any search completed initial validation; no child or test results observed.",
+  "changes": [
+    "Eight logged attempts per logical call",
+    "Two concurrent searches instead of three",
+    "Replay original successful seed measurements without repurchasing; original costs retained"
+  ],
+  "interrupted_request_conservative_charge": 0.004431599999999999,
+  "unchanged": "Models, data, seeds, policies, task ceiling, dollar guards, and held-out audit",
+  "original_successful_seed_observations": 821
+}

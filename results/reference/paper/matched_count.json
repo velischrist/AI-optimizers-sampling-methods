@@ -1,0 +1,2394 @@
+{
+  "ucb": {
+    "protocol": {
+      "method": "ucb",
+      "options": {
+        "price": 0.575,
+        "credibility": 0.8,
+        "pair_weight": 0.5,
+        "cap_multiple": 2.5
+      },
+      "splits": [
+        "development",
+        "hotpot",
+        "mixed",
+        "additional",
+        "historical"
+      ],
+      "draws": 100,
+      "nominal_k": 60,
+      "files": {
+        "scripts/eval/uncertainty_sampling_benchmark.py": "0e7c35ce749fbdfecbaa8fee0e703457aad98eda1d89b439510efca58b717b7e",
+        "dataplane/uncertainty_ucb.py": "c58a6558099406d38c84255b495c026f8404eabeaf29219af3287bfd6a224a29"
+      },
+      "paid_calls": 0
+    },
+    "cohorts": {
+      "primary": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.542777777777776,
+            "accuracy": 62.401666666666664,
+            "prefix_regret": 1.350573192239858,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.20842633697633,
+            "score_mae": 3.822949735449735,
+            "agreement": 89.96471340388007,
+            "cost_ratio": 0.40093006927082814,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.7511111111111091,
+            "accuracy": 63.193333333333335,
+            "prefix_regret": 0.8711287477954136,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 36.8443540359305,
+            "score_mae": 2.672888007054673,
+            "agreement": 93.28099206349206,
+            "cost_ratio": 0.3987752462867259,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9511111111111088,
+            "accuracy": 62.99333333333333,
+            "prefix_regret": 1.0754717813051136,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 34.22576037013128,
+            "score_mae": 2.9417416225749555,
+            "agreement": 92.66608906525573,
+            "cost_ratio": 0.3986518084134449,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.326111111111109,
+            "accuracy": 62.61833333333333,
+            "prefix_regret": 1.1516754850088176,
+            "mean_k": 80.44309523809524,
+            "first_k": 79.985,
+            "early_k": 80.31708333333333,
+            "late_k": 80.56333333333333,
+            "change_recall": 26.98294778763378,
+            "score_mae": 3.470304232804233,
+            "agreement": 91.06274691358024,
+            "cost_ratio": 0.4493499993292288,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.6938888888888874,
+            "accuracy": 63.25055555555556,
+            "prefix_regret": 0.7739638447971773,
+            "mean_k": 80.44309523809524,
+            "first_k": 79.985,
+            "early_k": 80.31708333333333,
+            "late_k": 80.56333333333333,
+            "change_recall": 46.19092046454601,
+            "score_mae": 2.2978791887125216,
+            "agreement": 94.629069664903,
+            "cost_ratio": 0.445441609141846,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 0.9849999999999983,
+            "accuracy": 62.95944444444445,
+            "prefix_regret": 0.9969929453262777,
+            "mean_k": 80.44309523809524,
+            "first_k": 79.985,
+            "early_k": 80.31708333333333,
+            "late_k": 80.56333333333333,
+            "change_recall": 43.587950784762484,
+            "score_mae": 2.5668518518518515,
+            "agreement": 94.07927689594358,
+            "cost_ratio": 0.4454149860802853,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "ucb": {
+            "regret": 1.2988888888888892,
+            "accuracy": 62.64555555555556,
+            "prefix_regret": 1.0087345679012338,
+            "mean_k": 80.44309523809524,
+            "first_k": 150.0,
+            "early_k": 135.4463888888889,
+            "late_k": 48.499027777777776,
+            "change_recall": 42.60657696619812,
+            "score_mae": 2.9125837742504403,
+            "agreement": 93.26766313932981,
+            "cost_ratio": 0.44660827832662126,
+            "cap_fraction": 0.40211640211640204,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 0.6050000000000018,
+          "allocation_only_interval": [
+            0.508333333333335,
+            0.6966666666666685
+          ],
+          "per_stream_pp": {
+            "12": 0.5900000000000043,
+            "13": 3.506666666666667,
+            "20": -0.9099999999999951,
+            "21": 0.40333333333333354,
+            "30": -0.08000000000000052,
+            "31": 0.12000000000000188
+          }
+        }
+      },
+      "historical": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.5133333333333323,
+            "accuracy": 57.32,
+            "prefix_regret": 1.1314351851851854,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.289322678077806,
+            "score_mae": 4.501527777777778,
+            "agreement": 90.43513888888889,
+            "cost_ratio": 0.3731067027229049,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 1.234166666666666,
+            "accuracy": 57.59916666666666,
+            "prefix_regret": 0.9843518518518516,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 39.713591497296186,
+            "score_mae": 3.3684722222222216,
+            "agreement": 93.92495370370371,
+            "cost_ratio": 0.37432824061977527,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 1.1724999999999988,
+            "accuracy": 57.660833333333336,
+            "prefix_regret": 0.9467129629629626,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 36.91881988042148,
+            "score_mae": 3.499305555555555,
+            "agreement": 93.38995370370371,
+            "cost_ratio": 0.3741424641377415,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.5458333333333325,
+            "accuracy": 57.2875,
+            "prefix_regret": 1.1092129629629632,
+            "mean_k": 58.9125,
+            "first_k": 58.435,
+            "early_k": 58.85333333333334,
+            "late_k": 58.97083333333334,
+            "change_recall": 19.881966913577877,
+            "score_mae": 4.543055555555555,
+            "agreement": 90.36842592592592,
+            "cost_ratio": 0.37095509593476694,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 1.2366666666666657,
+            "accuracy": 57.596666666666664,
+            "prefix_regret": 0.9919444444444443,
+            "mean_k": 58.9125,
+            "first_k": 58.435,
+            "early_k": 58.85333333333334,
+            "late_k": 58.97083333333334,
+            "change_recall": 39.214492594985465,
+            "score_mae": 3.3832870370370363,
+            "agreement": 93.88689814814816,
+            "cost_ratio": 0.37218468809280586,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.2283333333333322,
+            "accuracy": 57.605,
+            "prefix_regret": 1.005787037037037,
+            "mean_k": 58.9125,
+            "first_k": 58.435,
+            "early_k": 58.85333333333334,
+            "late_k": 58.97083333333334,
+            "change_recall": 36.48754188681135,
+            "score_mae": 3.522314814814814,
+            "agreement": 93.35453703703705,
+            "cost_ratio": 0.37199191391492303,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "ucb": {
+            "regret": 0.8066666666666662,
+            "accuracy": 58.026666666666664,
+            "prefix_regret": 0.4805092592592595,
+            "mean_k": 58.9125,
+            "first_k": 150.0,
+            "early_k": 117.09458333333332,
+            "late_k": 19.010416666666668,
+            "change_recall": 42.88022294135206,
+            "score_mae": 3.1297685185185187,
+            "agreement": 94.14412037037036,
+            "cost_ratio": 0.3762352607527247,
+            "cap_fraction": 0.1847222222222222,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.42999999999999927,
+          "allocation_only_interval": [
+            -0.4958333333333328,
+            -0.36499999999999927
+          ],
+          "per_stream_pp": {
+            "0": 0.3833333333333334,
+            "1": 0.5733333333333338,
+            "2": -2.9733333333333305,
+            "3": 0.2966666666666658
+          }
+        }
+      },
+      "development": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 3.361666666666667,
+            "accuracy": 55.805,
+            "prefix_regret": 2.9425925925925935,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.157923460643605,
+            "score_mae": 3.023333333333333,
+            "agreement": 89.91314814814815,
+            "cost_ratio": 0.39464052016507756,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 1.3433333333333335,
+            "accuracy": 57.82333333333333,
+            "prefix_regret": 1.3490740740740745,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 40.505878804706875,
+            "score_mae": 1.9492592592592592,
+            "agreement": 94.49481481481482,
+            "cost_ratio": 0.395061377898004,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 1.576666666666667,
+            "accuracy": 57.59,
+            "prefix_regret": 1.5915740740740751,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 35.80745957124939,
+            "score_mae": 2.1056481481481484,
+            "agreement": 93.50861111111111,
+            "cost_ratio": 0.3947638404924775,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 3.331666666666667,
+            "accuracy": 55.835,
+            "prefix_regret": 2.958055555555556,
+            "mean_k": 59.215,
+            "first_k": 58.71,
+            "early_k": 59.16083333333333,
+            "late_k": 59.26916666666667,
+            "change_recall": 19.891974569861073,
+            "score_mae": 3.058981481481481,
+            "agreement": 89.84694444444445,
+            "cost_ratio": 0.3920976700809527,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 1.4383333333333337,
+            "accuracy": 57.72833333333334,
+            "prefix_regret": 1.3577777777777786,
+            "mean_k": 59.215,
+            "first_k": 58.71,
+            "early_k": 59.16083333333333,
+            "late_k": 59.26916666666667,
+            "change_recall": 40.163723274896356,
+            "score_mae": 1.9550925925925924,
+            "agreement": 94.42287037037036,
+            "cost_ratio": 0.39248855455346615,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.616666666666667,
+            "accuracy": 57.55,
+            "prefix_regret": 1.6648148148148154,
+            "mean_k": 59.215,
+            "first_k": 58.71,
+            "early_k": 59.16083333333333,
+            "late_k": 59.26916666666667,
+            "change_recall": 35.23748839079689,
+            "score_mae": 2.1440740740740742,
+            "agreement": 93.3987037037037,
+            "cost_ratio": 0.3922365040615317,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "ucb": {
+            "regret": 0.718333333333331,
+            "accuracy": 58.44833333333334,
+            "prefix_regret": 0.9761111111111095,
+            "mean_k": 59.215,
+            "first_k": 150.0,
+            "early_k": 108.05333333333333,
+            "late_k": 18.569166666666668,
+            "change_recall": 40.47065863676838,
+            "score_mae": 1.9282407407407411,
+            "agreement": 94.12453703703704,
+            "cost_ratio": 0.40115766348028076,
+            "cap_fraction": 0.22222222222222218,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.7200000000000029,
+          "allocation_only_interval": [
+            -0.9116666666666693,
+            -0.5150000000000025
+          ],
+          "per_stream_pp": {
+            "10": -1.6733333333333364,
+            "11": 0.2333333333333312
+          }
+        }
+      },
+      "hotpot": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.6616666666666666,
+            "accuracy": 57.505,
+            "prefix_regret": 1.197023809523809,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.207105943152456,
+            "score_mae": 4.2371428571428575,
+            "agreement": 90.03166666666668,
+            "cost_ratio": 0.38095170538050055,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.809999999999999,
+            "accuracy": 58.35666666666667,
+            "prefix_regret": 0.7958333333333323,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 35.468346253229974,
+            "score_mae": 2.7895238095238097,
+            "agreement": 93.76785714285714,
+            "cost_ratio": 0.382066550113056,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9616666666666663,
+            "accuracy": 58.205,
+            "prefix_regret": 0.9053571428571425,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 33.671834625323,
+            "score_mae": 3.035,
+            "agreement": 93.21166666666666,
+            "cost_ratio": 0.3818869052116074,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.6049999999999998,
+            "accuracy": 57.56166666666666,
+            "prefix_regret": 1.1121428571428567,
+            "mean_k": 80.10964285714286,
+            "first_k": 79.64,
+            "early_k": 80.00125,
+            "late_k": 80.215,
+            "change_recall": 26.813953488372093,
+            "score_mae": 3.7992857142857144,
+            "agreement": 91.10214285714287,
+            "cost_ratio": 0.4319587583001757,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.8749999999999987,
+            "accuracy": 58.29166666666667,
+            "prefix_regret": 0.7690476190476181,
+            "mean_k": 80.10964285714286,
+            "first_k": 79.64,
+            "early_k": 80.00125,
+            "late_k": 80.215,
+            "change_recall": 45.115374677002585,
+            "score_mae": 2.356785714285714,
+            "agreement": 95.07416666666666,
+            "cost_ratio": 0.4330883993100229,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.1749999999999994,
+            "accuracy": 57.99166666666667,
+            "prefix_regret": 0.9519047619047611,
+            "mean_k": 80.10964285714286,
+            "first_k": 79.64,
+            "early_k": 80.00125,
+            "late_k": 80.215,
+            "change_recall": 43.71937984496124,
+            "score_mae": 2.497261904761905,
+            "agreement": 94.70988095238096,
+            "cost_ratio": 0.4331464904656429,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "ucb": {
+            "regret": 0.6216666666666677,
+            "accuracy": 58.545,
+            "prefix_regret": 0.7246428571428564,
+            "mean_k": 80.10964285714286,
+            "first_k": 150.0,
+            "early_k": 136.43,
+            "late_k": 33.96375,
+            "change_recall": 44.1266149870801,
+            "score_mae": 2.759047619047619,
+            "agreement": 94.26666666666668,
+            "cost_ratio": 0.43463498022564323,
+            "cap_fraction": 0.3571428571428571,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.2533333333333308,
+          "allocation_only_interval": [
+            -0.44833333333333053,
+            -0.07499999999999755
+          ],
+          "per_stream_pp": {
+            "20": -0.9099999999999951,
+            "21": 0.40333333333333354
+          }
+        },
+        "counts_by_child": [
+          150.0,
+          150.0,
+          95.72,
+          150.0,
+          150.0,
+          95.72,
+          65.765,
+          34.36,
+          46.71,
+          47.405,
+          29.25,
+          42.95,
+          33.115,
+          30.54
+        ]
+      },
+      "mixed": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.4883333333333284,
+            "accuracy": 71.67833333333334,
+            "prefix_regret": 1.2873809523809507,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.04205983468656,
+            "score_mae": 3.6680952380952374,
+            "agreement": 89.08238095238096,
+            "cost_ratio": 0.4409017249867557,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.8566666666666606,
+            "accuracy": 72.31,
+            "prefix_regret": 0.8119047619047602,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 29.865682832272697,
+            "score_mae": 3.314047619047619,
+            "agreement": 90.86595238095238,
+            "cost_ratio": 0.43246663783410966,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9549999999999937,
+            "accuracy": 72.21166666666667,
+            "prefix_regret": 0.9230952380952363,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 29.040862043742226,
+            "score_mae": 3.3530952380952375,
+            "agreement": 90.71928571428572,
+            "cost_ratio": 0.43236405517708787,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.003333333333328,
+            "accuracy": 72.16333333333334,
+            "prefix_regret": 0.755476190476189,
+            "mean_k": 103.33714285714287,
+            "first_k": 102.91,
+            "early_k": 103.12,
+            "late_k": 103.5375,
+            "change_recall": 34.462265013532296,
+            "score_mae": 2.9302380952380944,
+            "agreement": 91.35119047619048,
+            "cost_ratio": 0.5415522798267652,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.4866666666666625,
+            "accuracy": 72.68000000000002,
+            "prefix_regret": 0.5457142857142845,
+            "mean_k": 103.33714285714287,
+            "first_k": 102.91,
+            "early_k": 103.12,
+            "late_k": 103.5375,
+            "change_recall": 50.38331138907175,
+            "score_mae": 2.5133333333333328,
+            "agreement": 93.84285714285714,
+            "cost_ratio": 0.5277534128048718,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 0.5166666666666622,
+            "accuracy": 72.65000000000002,
+            "prefix_regret": 0.5599999999999987,
+            "mean_k": 103.33714285714287,
+            "first_k": 102.91,
+            "early_k": 103.12,
+            "late_k": 103.5375,
+            "change_recall": 50.208781362007166,
+            "score_mae": 2.508571428571428,
+            "agreement": 93.81952380952382,
+            "cost_ratio": 0.527758104685622,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "ucb": {
+            "regret": 0.506666666666663,
+            "accuracy": 72.66000000000003,
+            "prefix_regret": 0.5028571428571414,
+            "mean_k": 103.33714285714287,
+            "first_k": 150.0,
+            "early_k": 150.0,
+            "late_k": 95.715,
+            "change_recall": 44.66801075268817,
+            "score_mae": 2.851666666666666,
+            "agreement": 92.52928571428572,
+            "cost_ratio": 0.5306922812048767,
+            "cap_fraction": 0.5714285714285713,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 0.020000000000000684,
+          "allocation_only_interval": [
+            -0.1033333333333324,
+            0.15674999999999972
+          ],
+          "per_stream_pp": {
+            "30": -0.08000000000000052,
+            "31": 0.12000000000000188
+          }
+        },
+        "counts_by_child": [
+          150.0,
+          150.0,
+          90.655,
+          87.39,
+          53.885,
+          41.43,
+          150.0
+        ]
+      },
+      "additional": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.478333333333333,
+            "accuracy": 58.02166666666667,
+            "prefix_regret": 1.5673148148148144,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.376113233089978,
+            "score_mae": 3.5636111111111113,
+            "agreement": 90.7800925925926,
+            "cost_ratio": 0.3809367774452281,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.5866666666666677,
+            "accuracy": 58.91333333333334,
+            "prefix_regret": 1.0056481481481478,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 45.19903302228884,
+            "score_mae": 1.915092592592592,
+            "agreement": 95.20916666666666,
+            "cost_ratio": 0.38179255091301206,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9366666666666665,
+            "accuracy": 58.56333333333334,
+            "prefix_regret": 1.397962962962962,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 39.96458444132863,
+            "score_mae": 2.437129629629629,
+            "agreement": 94.06731481481482,
+            "cost_ratio": 0.38170446485163934,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.3699999999999997,
+            "accuracy": 58.13,
+            "prefix_regret": 1.5874074074074065,
+            "mean_k": 57.8825,
+            "first_k": 57.405,
+            "early_k": 57.83,
+            "late_k": 57.9375,
+            "change_recall": 19.67262486099695,
+            "score_mae": 3.6813888888888884,
+            "agreement": 90.7349074074074,
+            "cost_ratio": 0.3745389598607454,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.7200000000000011,
+            "accuracy": 58.78,
+            "prefix_regret": 1.0071296296296293,
+            "mean_k": 57.8825,
+            "first_k": 57.405,
+            "early_k": 57.83,
+            "late_k": 57.9375,
+            "change_recall": 43.0740753275637,
+            "score_mae": 2.0235185185185176,
+            "agreement": 94.97018518518519,
+            "cost_ratio": 0.37548301531064354,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.2633333333333334,
+            "accuracy": 58.23666666666667,
+            "prefix_regret": 1.4790740740740729,
+            "mean_k": 57.8825,
+            "first_k": 57.405,
+            "early_k": 57.83,
+            "late_k": 57.9375,
+            "change_recall": 36.83569114731906,
+            "score_mae": 2.6947222222222216,
+            "agreement": 93.70842592592591,
+            "cost_ratio": 0.3753403630895912,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "ucb": {
+            "regret": 2.768333333333337,
+            "accuracy": 56.73166666666666,
+            "prefix_regret": 1.7987037037037035,
+            "mean_k": 57.8825,
+            "first_k": 150.0,
+            "early_k": 119.90916666666668,
+            "late_k": 15.81833333333333,
+            "change_recall": 39.02510515882609,
+            "score_mae": 3.127037037037036,
+            "agreement": 93.00703703703704,
+            "cost_ratio": 0.37449757354934393,
+            "cap_fraction": 0.2777777777777778,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 2.0483333333333356,
+          "allocation_only_interval": [
+            1.8483333333333352,
+            2.2366666666666695
+          ],
+          "per_stream_pp": {
+            "12": 0.5900000000000043,
+            "13": 3.506666666666667
+          }
+        },
+        "counts_by_child": [
+          150.0,
+          150.0,
+          150.0,
+          32.99,
+          150.0,
+          86.465,
+          86.465,
+          37.475,
+          31.655,
+          33.7,
+          15.475,
+          22.75,
+          27.11,
+          16.085,
+          14.895,
+          11.26,
+          14.26,
+          11.3
+        ]
+      }
+    }
+  },
+  "bayes": {
+    "protocol": {
+      "method": "bayes",
+      "options": {
+        "risk_limit": 0.135,
+        "future_weight": 4.0,
+        "cap_multiplier": 5.0
+      },
+      "splits": [
+        "development",
+        "hotpot",
+        "mixed",
+        "additional",
+        "historical"
+      ],
+      "draws": 100,
+      "nominal_k": 60,
+      "files": {
+        "scripts/eval/uncertainty_sampling_benchmark.py": "0e7c35ce749fbdfecbaa8fee0e703457aad98eda1d89b439510efca58b717b7e",
+        "dataplane/uncertainty_bayes.py": "d21fa2b21c3ef1c1e524d4878b92fa9587cd46520e3202277994fcf359a155c7"
+      },
+      "paid_calls": 0
+    },
+    "cohorts": {
+      "primary": {
+        "arms": {
+          "bayes": {
+            "regret": 0.5966666666666645,
+            "accuracy": 63.347777777777786,
+            "prefix_regret": 0.7401851851851842,
+            "mean_k": 69.50863756613758,
+            "first_k": 86.0,
+            "early_k": 87.94416666666666,
+            "late_k": 59.157916666666665,
+            "change_recall": 43.174385214914096,
+            "score_mae": 2.2947795414462075,
+            "agreement": 94.46291887125221,
+            "cost_ratio": 0.4202299767713278,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_random": {
+            "regret": 1.542777777777776,
+            "accuracy": 62.401666666666664,
+            "prefix_regret": 1.350573192239858,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.20842633697633,
+            "score_mae": 3.822949735449735,
+            "agreement": 89.96471340388007,
+            "cost_ratio": 0.40093006927082814,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.7511111111111091,
+            "accuracy": 63.193333333333335,
+            "prefix_regret": 0.8711287477954136,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 36.8443540359305,
+            "score_mae": 2.672888007054673,
+            "agreement": 93.28099206349206,
+            "cost_ratio": 0.3987752462867259,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9511111111111088,
+            "accuracy": 62.99333333333333,
+            "prefix_regret": 1.0754717813051136,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 34.22576037013128,
+            "score_mae": 2.9417416225749555,
+            "agreement": 92.66608906525573,
+            "cost_ratio": 0.3986518084134449,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.4333333333333313,
+            "accuracy": 62.51111111111112,
+            "prefix_regret": 1.2453880070546728,
+            "mean_k": 69.50863756613758,
+            "first_k": 69.07833333333333,
+            "early_k": 69.38847222222222,
+            "late_k": 69.64111111111112,
+            "change_recall": 23.361740958231156,
+            "score_mae": 3.644285714285714,
+            "agreement": 90.48793650793651,
+            "cost_ratio": 0.4238061191837814,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.7122222222222205,
+            "accuracy": 63.23222222222223,
+            "prefix_regret": 0.8299647266313924,
+            "mean_k": 69.50863756613758,
+            "first_k": 69.07833333333333,
+            "early_k": 69.38847222222222,
+            "late_k": 69.64111111111112,
+            "change_recall": 41.55441631008023,
+            "score_mae": 2.4774426807760137,
+            "agreement": 94.00572310405644,
+            "cost_ratio": 0.4205897530308619,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 0.9816666666666648,
+            "accuracy": 62.96277777777779,
+            "prefix_regret": 1.0255864197530855,
+            "mean_k": 69.50863756613758,
+            "first_k": 69.07833333333333,
+            "early_k": 69.38847222222222,
+            "late_k": 69.64111111111112,
+            "change_recall": 39.25569173913403,
+            "score_mae": 2.7356569664902994,
+            "agreement": 93.44013668430335,
+            "cost_ratio": 0.42049132247428633,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.11555555555555604,
+          "allocation_only_interval": [
+            -0.20056944444444505,
+            -0.029986111111111605
+          ],
+          "per_stream_pp": {
+            "12": -0.6600000000000011,
+            "13": 0.06999999999999919,
+            "20": 0.1499999999999991,
+            "21": -0.29000000000000126,
+            "30": 0.07000000000000096,
+            "31": -0.03333333333333299
+          }
+        }
+      },
+      "historical": {
+        "arms": {
+          "bayes": {
+            "regret": 0.8083333333333325,
+            "accuracy": 58.025,
+            "prefix_regret": 0.6088425925925924,
+            "mean_k": 62.100555555555545,
+            "first_k": 86.0,
+            "early_k": 71.72375,
+            "late_k": 52.79083333333333,
+            "change_recall": 43.08028472450902,
+            "score_mae": 3.1931481481481474,
+            "agreement": 94.41287037037037,
+            "cost_ratio": 0.380109003378771,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_random": {
+            "regret": 1.5133333333333323,
+            "accuracy": 57.32,
+            "prefix_regret": 1.1314351851851854,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.289322678077806,
+            "score_mae": 4.501527777777778,
+            "agreement": 90.43513888888889,
+            "cost_ratio": 0.3731067027229049,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 1.234166666666666,
+            "accuracy": 57.59916666666666,
+            "prefix_regret": 0.9843518518518516,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 39.713591497296186,
+            "score_mae": 3.3684722222222216,
+            "agreement": 93.92495370370371,
+            "cost_ratio": 0.37432824061977527,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 1.1724999999999988,
+            "accuracy": 57.660833333333336,
+            "prefix_regret": 0.9467129629629626,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 36.91881988042148,
+            "score_mae": 3.499305555555555,
+            "agreement": 93.38995370370371,
+            "cost_ratio": 0.3741424641377415,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.5408333333333324,
+            "accuracy": 57.2925,
+            "prefix_regret": 1.1482407407407411,
+            "mean_k": 62.100555555555545,
+            "first_k": 61.625,
+            "early_k": 62.045,
+            "late_k": 62.1575,
+            "change_recall": 20.984435095737,
+            "score_mae": 4.459583333333333,
+            "agreement": 90.54995370370372,
+            "cost_ratio": 0.3786982275188934,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 1.1658333333333324,
+            "accuracy": 57.6675,
+            "prefix_regret": 0.9577314814814814,
+            "mean_k": 62.100555555555545,
+            "first_k": 61.625,
+            "early_k": 62.045,
+            "late_k": 62.1575,
+            "change_recall": 40.96118289689616,
+            "score_mae": 3.3024074074074066,
+            "agreement": 94.0989814814815,
+            "cost_ratio": 0.37994289353291727,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.1591666666666653,
+            "accuracy": 57.67416666666667,
+            "prefix_regret": 0.9532407407407405,
+            "mean_k": 62.100555555555545,
+            "first_k": 61.625,
+            "early_k": 62.045,
+            "late_k": 62.1575,
+            "change_recall": 38.173144485383716,
+            "score_mae": 3.424305555555555,
+            "agreement": 93.59236111111109,
+            "cost_ratio": 0.3797226185041927,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.3575,
+          "allocation_only_interval": [
+            -0.4625000000000003,
+            -0.25250000000000017
+          ],
+          "per_stream_pp": {
+            "0": -0.07000000000000062,
+            "1": -0.1800000000000016,
+            "2": -1.1833333333333307,
+            "3": 0.0033333333333329662
+          }
+        }
+      },
+      "development": {
+        "arms": {
+          "bayes": {
+            "regret": 0.8499999999999978,
+            "accuracy": 58.31666666666668,
+            "prefix_regret": 1.1003703703703689,
+            "mean_k": 60.201388888888886,
+            "first_k": 86.0,
+            "early_k": 82.61333333333334,
+            "late_k": 44.52083333333334,
+            "change_recall": 43.558876612123356,
+            "score_mae": 1.736018518518519,
+            "agreement": 95.18842592592593,
+            "cost_ratio": 0.39924033603505976,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_random": {
+            "regret": 3.361666666666667,
+            "accuracy": 55.805,
+            "prefix_regret": 2.9425925925925935,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.157923460643605,
+            "score_mae": 3.023333333333333,
+            "agreement": 89.91314814814815,
+            "cost_ratio": 0.39464052016507756,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 1.3433333333333335,
+            "accuracy": 57.82333333333333,
+            "prefix_regret": 1.3490740740740745,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 40.505878804706875,
+            "score_mae": 1.9492592592592592,
+            "agreement": 94.49481481481482,
+            "cost_ratio": 0.395061377898004,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 1.576666666666667,
+            "accuracy": 57.59,
+            "prefix_regret": 1.5915740740740751,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 35.80745957124939,
+            "score_mae": 2.1056481481481484,
+            "agreement": 93.50861111111111,
+            "cost_ratio": 0.3947638404924775,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 3.341666666666667,
+            "accuracy": 55.82500000000001,
+            "prefix_regret": 2.952685185185186,
+            "mean_k": 60.201388888888886,
+            "first_k": 59.725,
+            "early_k": 60.14583333333334,
+            "late_k": 60.26,
+            "change_recall": 20.197782522524246,
+            "score_mae": 3.0197222222222218,
+            "agreement": 89.91953703703705,
+            "cost_ratio": 0.39578139857291533,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 1.2966666666666662,
+            "accuracy": 57.87,
+            "prefix_regret": 1.3122222222222222,
+            "mean_k": 60.201388888888886,
+            "first_k": 59.725,
+            "early_k": 60.14583333333334,
+            "late_k": 60.26,
+            "change_recall": 40.81264421742002,
+            "score_mae": 1.9469444444444446,
+            "agreement": 94.50435185185184,
+            "cost_ratio": 0.39609272814018626,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.4649999999999994,
+            "accuracy": 57.70166666666667,
+            "prefix_regret": 1.5205555555555554,
+            "mean_k": 60.201388888888886,
+            "first_k": 59.725,
+            "early_k": 60.14583333333334,
+            "late_k": 60.26,
+            "change_recall": 35.85282163476729,
+            "score_mae": 2.1083333333333334,
+            "agreement": 93.47944444444445,
+            "cost_ratio": 0.39586789434537545,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.4466666666666687,
+          "allocation_only_interval": [
+            -0.6683333333333356,
+            -0.2166666666666688
+          ],
+          "per_stream_pp": {
+            "10": -1.1100000000000023,
+            "11": 0.216666666666665
+          }
+        }
+      },
+      "hotpot": {
+        "arms": {
+          "bayes": {
+            "regret": 0.7449999999999981,
+            "accuracy": 58.42166666666668,
+            "prefix_regret": 0.673333333333332,
+            "mean_k": 69.35571428571428,
+            "first_k": 86.0,
+            "early_k": 85.3175,
+            "late_k": 55.31375,
+            "change_recall": 42.47700258397933,
+            "score_mae": 2.3402380952380946,
+            "agreement": 95.10404761904763,
+            "cost_ratio": 0.40654088578163017,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_random": {
+            "regret": 1.6616666666666666,
+            "accuracy": 57.505,
+            "prefix_regret": 1.197023809523809,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.207105943152456,
+            "score_mae": 4.2371428571428575,
+            "agreement": 90.03166666666668,
+            "cost_ratio": 0.38095170538050055,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.809999999999999,
+            "accuracy": 58.35666666666667,
+            "prefix_regret": 0.7958333333333323,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 35.468346253229974,
+            "score_mae": 2.7895238095238097,
+            "agreement": 93.76785714285714,
+            "cost_ratio": 0.382066550113056,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9616666666666663,
+            "accuracy": 58.205,
+            "prefix_regret": 0.9053571428571425,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 33.671834625323,
+            "score_mae": 3.035,
+            "agreement": 93.21166666666666,
+            "cost_ratio": 0.3818869052116074,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.5866666666666662,
+            "accuracy": 57.58,
+            "prefix_regret": 1.130833333333333,
+            "mean_k": 69.35571428571428,
+            "first_k": 68.925,
+            "early_k": 69.24875,
+            "late_k": 69.465,
+            "change_recall": 23.29276485788114,
+            "score_mae": 3.995357142857143,
+            "agreement": 90.58416666666666,
+            "cost_ratio": 0.40538783449402116,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.8149999999999992,
+            "accuracy": 58.35166666666667,
+            "prefix_regret": 0.7959523809523802,
+            "mean_k": 69.35571428571428,
+            "first_k": 68.925,
+            "early_k": 69.24875,
+            "late_k": 69.465,
+            "change_recall": 40.35090439276486,
+            "score_mae": 2.5475,
+            "agreement": 94.47226190476191,
+            "cost_ratio": 0.40648778085453485,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.1583333333333334,
+            "accuracy": 58.00833333333334,
+            "prefix_regret": 0.974880952380952,
+            "mean_k": 69.35571428571428,
+            "first_k": 68.925,
+            "early_k": 69.24875,
+            "late_k": 69.465,
+            "change_recall": 38.86279069767442,
+            "score_mae": 2.7357142857142858,
+            "agreement": 94.0252380952381,
+            "cost_ratio": 0.4064227654948344,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.07000000000000109,
+          "allocation_only_interval": [
+            -0.25666666666666804,
+            0.11666666666666559
+          ],
+          "per_stream_pp": {
+            "20": 0.1499999999999991,
+            "21": -0.29000000000000126
+          }
+        },
+        "counts_by_child": [
+          86.0,
+          109.57,
+          90.29,
+          55.41,
+          58.145,
+          77.135,
+          70.235,
+          60.435,
+          75.215,
+          67.29,
+          54.18,
+          56.93,
+          52.765,
+          57.38
+        ]
+      },
+      "mixed": {
+        "arms": {
+          "bayes": {
+            "regret": 0.6749999999999953,
+            "accuracy": 72.49166666666667,
+            "prefix_regret": 0.573333333333332,
+            "mean_k": 80.67714285714285,
+            "first_k": 86.0,
+            "early_k": 98.6675,
+            "late_k": 78.83,
+            "change_recall": 41.938364055299544,
+            "score_mae": 2.817619047619047,
+            "agreement": 92.66952380952381,
+            "cost_ratio": 0.47572206580559795,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_random": {
+            "regret": 1.4883333333333284,
+            "accuracy": 71.67833333333334,
+            "prefix_regret": 1.2873809523809507,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.04205983468656,
+            "score_mae": 3.6680952380952374,
+            "agreement": 89.08238095238096,
+            "cost_ratio": 0.4409017249867557,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.8566666666666606,
+            "accuracy": 72.31,
+            "prefix_regret": 0.8119047619047602,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 29.865682832272697,
+            "score_mae": 3.314047619047619,
+            "agreement": 90.86595238095238,
+            "cost_ratio": 0.43246663783410966,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9549999999999937,
+            "accuracy": 72.21166666666667,
+            "prefix_regret": 0.9230952380952363,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 29.040862043742226,
+            "score_mae": 3.3530952380952375,
+            "agreement": 90.71928571428572,
+            "cost_ratio": 0.43236405517708787,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.2933333333333286,
+            "accuracy": 71.87333333333333,
+            "prefix_regret": 1.043571428571427,
+            "mean_k": 80.67714285714285,
+            "first_k": 80.265,
+            "early_k": 80.48,
+            "late_k": 80.91,
+            "change_recall": 26.898068904981347,
+            "score_mae": 3.3383333333333325,
+            "agreement": 90.18547619047618,
+            "cost_ratio": 0.4889469778301621,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.6566666666666613,
+            "accuracy": 72.51,
+            "prefix_regret": 0.6985714285714272,
+            "mean_k": 80.67714285714285,
+            "first_k": 80.265,
+            "early_k": 80.48,
+            "late_k": 80.91,
+            "change_recall": 39.865847414234516,
+            "score_mae": 2.9521428571428565,
+            "agreement": 92.435,
+            "cost_ratio": 0.47735931345874677,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 0.6883333333333275,
+            "accuracy": 72.47833333333334,
+            "prefix_regret": 0.7459523809523794,
+            "mean_k": 80.67714285714285,
+            "first_k": 80.265,
+            "early_k": 80.48,
+            "late_k": 80.91,
+            "change_recall": 39.40108624094799,
+            "score_mae": 3.0052380952380946,
+            "agreement": 92.37285714285714,
+            "cost_ratio": 0.4772556202289845,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 0.018333333333333975,
+          "allocation_only_interval": [
+            -0.10999999999999942,
+            0.15166666666666684
+          ],
+          "per_stream_pp": {
+            "30": 0.07000000000000096,
+            "31": -0.03333333333333299
+          }
+        },
+        "counts_by_child": [
+          86.0,
+          111.335,
+          66.96,
+          57.92,
+          84.865,
+          78.745,
+          78.915
+        ]
+      },
+      "additional": {
+        "arms": {
+          "bayes": {
+            "regret": 0.37000000000000005,
+            "accuracy": 59.13,
+            "prefix_regret": 0.9738888888888886,
+            "mean_k": 58.49305555555556,
+            "first_k": 86.0,
+            "early_k": 79.84750000000001,
+            "late_k": 43.33,
+            "change_recall": 45.10778900546342,
+            "score_mae": 1.7264814814814802,
+            "agreement": 95.61518518518518,
+            "cost_ratio": 0.37842697872675535,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_random": {
+            "regret": 1.478333333333333,
+            "accuracy": 58.02166666666667,
+            "prefix_regret": 1.5673148148148144,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.376113233089978,
+            "score_mae": 3.5636111111111113,
+            "agreement": 90.7800925925926,
+            "cost_ratio": 0.3809367774452281,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.5866666666666677,
+            "accuracy": 58.91333333333334,
+            "prefix_regret": 1.0056481481481478,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 45.19903302228884,
+            "score_mae": 1.915092592592592,
+            "agreement": 95.20916666666666,
+            "cost_ratio": 0.38179255091301206,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9366666666666665,
+            "accuracy": 58.56333333333334,
+            "prefix_regret": 1.397962962962962,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 39.96458444132863,
+            "score_mae": 2.437129629629629,
+            "agreement": 94.06731481481482,
+            "cost_ratio": 0.38170446485163934,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.42,
+            "accuracy": 58.08,
+            "prefix_regret": 1.5617592592592586,
+            "mean_k": 58.49305555555556,
+            "first_k": 58.045,
+            "early_k": 58.43666666666668,
+            "late_k": 58.54833333333333,
+            "change_recall": 19.894389111830975,
+            "score_mae": 3.599166666666666,
+            "agreement": 90.69416666666666,
+            "cost_ratio": 0.3770835452271609,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.665000000000001,
+            "accuracy": 58.835,
+            "prefix_regret": 0.9953703703703698,
+            "mean_k": 58.49305555555556,
+            "first_k": 58.045,
+            "early_k": 58.43666666666668,
+            "late_k": 58.54833333333333,
+            "change_recall": 44.44649712324131,
+            "score_mae": 1.9326851851851843,
+            "agreement": 95.1099074074074,
+            "cost_ratio": 0.37792216477930396,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.0983333333333336,
+            "accuracy": 58.40166666666667,
+            "prefix_regret": 1.3559259259259249,
+            "mean_k": 58.49305555555556,
+            "first_k": 58.045,
+            "early_k": 58.43666666666668,
+            "late_k": 58.54833333333333,
+            "change_recall": 39.50319827877967,
+            "score_mae": 2.466018518518518,
+            "agreement": 93.92231481481481,
+            "cost_ratio": 0.3777955816990404,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.295000000000001,
+          "allocation_only_interval": [
+            -0.43666666666666787,
+            -0.1450000000000005
+          ],
+          "per_stream_pp": {
+            "12": -0.6600000000000011,
+            "13": 0.06999999999999919
+          }
+        },
+        "counts_by_child": [
+          86.0,
+          89.065,
+          98.09,
+          78.51,
+          47.995,
+          79.425,
+          79.82,
+          65.44,
+          31.6,
+          42.955,
+          37.16,
+          56.835,
+          42.47,
+          56.465,
+          27.96,
+          52.33,
+          36.765,
+          43.99
+        ]
+      }
+    }
+  },
+  "sequential": {
+    "protocol": {
+      "method": "sequential",
+      "options": {
+        "risk_tolerance": 0.00055,
+        "strength": 4.0,
+        "batch_size": 5
+      },
+      "splits": [
+        "development",
+        "hotpot",
+        "mixed",
+        "additional",
+        "historical"
+      ],
+      "draws": 100,
+      "nominal_k": 60,
+      "files": {
+        "scripts/eval/uncertainty_sampling_benchmark.py": "0e7c35ce749fbdfecbaa8fee0e703457aad98eda1d89b439510efca58b717b7e",
+        "dataplane/uncertainty_sequential.py": "ffdd601719aca7c87d02a37ae9193829b5d537888e56ecbbb9071cf39c4ca66c"
+      },
+      "paid_calls": 0
+    },
+    "cohorts": {
+      "primary": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.542777777777776,
+            "accuracy": 62.401666666666664,
+            "prefix_regret": 1.350573192239858,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.20842633697633,
+            "score_mae": 3.822949735449735,
+            "agreement": 89.96471340388007,
+            "cost_ratio": 0.40093006927082814,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.7511111111111091,
+            "accuracy": 63.193333333333335,
+            "prefix_regret": 0.8711287477954136,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 36.8443540359305,
+            "score_mae": 2.672888007054673,
+            "agreement": 93.28099206349206,
+            "cost_ratio": 0.3987752462867259,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9511111111111088,
+            "accuracy": 62.99333333333333,
+            "prefix_regret": 1.0754717813051136,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 34.22576037013128,
+            "score_mae": 2.9417416225749555,
+            "agreement": 92.66608906525573,
+            "cost_ratio": 0.3986518084134449,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.438888888888887,
+            "accuracy": 62.505555555555546,
+            "prefix_regret": 1.2381349206349197,
+            "mean_k": 72.37142857142858,
+            "first_k": 71.935,
+            "early_k": 72.24986111111112,
+            "late_k": 72.49541666666667,
+            "change_recall": 24.355259638283968,
+            "score_mae": 3.596203703703703,
+            "agreement": 90.6437962962963,
+            "cost_ratio": 0.43134896197145045,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.7633333333333319,
+            "accuracy": 63.18111111111112,
+            "prefix_regret": 0.8663403880070539,
+            "mean_k": 72.37142857142858,
+            "first_k": 71.935,
+            "early_k": 72.24986111111112,
+            "late_k": 72.49541666666667,
+            "change_recall": 41.93651051474971,
+            "score_mae": 2.49194885361552,
+            "agreement": 93.91694885361552,
+            "cost_ratio": 0.4283541172068532,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 0.9922222222222206,
+            "accuracy": 62.952222222222225,
+            "prefix_regret": 1.0189197530864187,
+            "mean_k": 72.37142857142858,
+            "first_k": 71.935,
+            "early_k": 72.24986111111112,
+            "late_k": 72.49541666666667,
+            "change_recall": 39.690838055560484,
+            "score_mae": 2.7178615520282183,
+            "agreement": 93.43828483245149,
+            "cost_ratio": 0.4283507537237884,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "sequential": {
+            "regret": 0.916111111111112,
+            "accuracy": 63.028333333333336,
+            "prefix_regret": 0.5997354497354501,
+            "mean_k": 72.37142857142858,
+            "first_k": 118.67666666666666,
+            "early_k": 95.9161111111111,
+            "late_k": 60.50861111111112,
+            "change_recall": 29.485587362374414,
+            "score_mae": 2.449728537662838,
+            "agreement": 92.06161375661375,
+            "cost_ratio": 0.43366716318164,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.004431216931216932
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 0.15277777777778015,
+          "allocation_only_interval": [
+            0.03722222222222456,
+            0.27166666666666894
+          ],
+          "per_stream_pp": {
+            "12": 0.1266666666666691,
+            "13": 0.9500000000000028,
+            "20": 0.7366666666666688,
+            "21": -0.239999999999999,
+            "30": -0.8199999999999952,
+            "31": 0.16333333333333433
+          }
+        }
+      },
+      "historical": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.5133333333333323,
+            "accuracy": 57.32,
+            "prefix_regret": 1.1314351851851854,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.289322678077806,
+            "score_mae": 4.501527777777778,
+            "agreement": 90.43513888888889,
+            "cost_ratio": 0.3731067027229049,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 1.234166666666666,
+            "accuracy": 57.59916666666666,
+            "prefix_regret": 0.9843518518518516,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 39.713591497296186,
+            "score_mae": 3.3684722222222216,
+            "agreement": 93.92495370370371,
+            "cost_ratio": 0.37432824061977527,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 1.1724999999999988,
+            "accuracy": 57.660833333333336,
+            "prefix_regret": 0.9467129629629626,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 36.91881988042148,
+            "score_mae": 3.499305555555555,
+            "agreement": 93.38995370370371,
+            "cost_ratio": 0.3741424641377415,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.5391666666666657,
+            "accuracy": 57.29416666666666,
+            "prefix_regret": 1.2930092592592595,
+            "mean_k": 63.476388888888884,
+            "first_k": 63.0125,
+            "early_k": 63.42208333333334,
+            "late_k": 63.530833333333334,
+            "change_recall": 21.42676317347051,
+            "score_mae": 4.402268518518517,
+            "agreement": 90.54652777777777,
+            "cost_ratio": 0.3817690883322402,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 1.4316666666666658,
+            "accuracy": 57.401666666666664,
+            "prefix_regret": 1.1365277777777778,
+            "mean_k": 63.476388888888884,
+            "first_k": 63.0125,
+            "early_k": 63.42208333333334,
+            "late_k": 63.530833333333334,
+            "change_recall": 40.41202567076798,
+            "score_mae": 3.316111111111111,
+            "agreement": 93.79425925925926,
+            "cost_ratio": 0.382847335384833,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.3766666666666658,
+            "accuracy": 57.45666666666666,
+            "prefix_regret": 1.1278240740740741,
+            "mean_k": 63.476388888888884,
+            "first_k": 63.0125,
+            "early_k": 63.42208333333334,
+            "late_k": 63.530833333333334,
+            "change_recall": 38.26198114095659,
+            "score_mae": 3.407731481481481,
+            "agreement": 93.38365740740741,
+            "cost_ratio": 0.3827504469076281,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "sequential": {
+            "regret": 0.7816666666666666,
+            "accuracy": 58.05166666666666,
+            "prefix_regret": 0.5199074074074084,
+            "mean_k": 63.476388888888884,
+            "first_k": 109.475,
+            "early_k": 78.47375,
+            "late_k": 61.00208333333334,
+            "change_recall": 24.96291717738705,
+            "score_mae": 2.967490729918884,
+            "agreement": 91.49097222222223,
+            "cost_ratio": 0.3847373599844996,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0008333333333333333
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.649999999999999,
+          "allocation_only_interval": [
+            -0.8199999999999987,
+            -0.48666666666666586
+          ],
+          "per_stream_pp": {
+            "0": -0.08000000000000165,
+            "1": 0.26666666666666705,
+            "2": -3.053333333333331,
+            "3": 0.26666666666666855
+          }
+        }
+      },
+      "development": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 3.361666666666667,
+            "accuracy": 55.805,
+            "prefix_regret": 2.9425925925925935,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.157923460643605,
+            "score_mae": 3.023333333333333,
+            "agreement": 89.91314814814815,
+            "cost_ratio": 0.39464052016507756,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 1.3433333333333335,
+            "accuracy": 57.82333333333333,
+            "prefix_regret": 1.3490740740740745,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 40.505878804706875,
+            "score_mae": 1.9492592592592592,
+            "agreement": 94.49481481481482,
+            "cost_ratio": 0.395061377898004,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 1.576666666666667,
+            "accuracy": 57.59,
+            "prefix_regret": 1.5915740740740751,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 35.80745957124939,
+            "score_mae": 2.1056481481481484,
+            "agreement": 93.50861111111111,
+            "cost_ratio": 0.3947638404924775,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 3.32,
+            "accuracy": 55.84666666666667,
+            "prefix_regret": 2.9887962962962966,
+            "mean_k": 60.00555555555556,
+            "first_k": 59.525,
+            "early_k": 59.94583333333334,
+            "late_k": 60.06,
+            "change_recall": 20.126525951954655,
+            "score_mae": 3.112962962962963,
+            "agreement": 89.84666666666666,
+            "cost_ratio": 0.3935891072218253,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 1.5316666666666663,
+            "accuracy": 57.635,
+            "prefix_regret": 1.4594444444444452,
+            "mean_k": 60.00555555555556,
+            "first_k": 59.525,
+            "early_k": 59.94583333333334,
+            "late_k": 60.06,
+            "change_recall": 39.68660896374099,
+            "score_mae": 2.024814814814815,
+            "agreement": 94.1,
+            "cost_ratio": 0.39397059751416186,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 2.086666666666667,
+            "accuracy": 57.08,
+            "prefix_regret": 1.8614814814814817,
+            "mean_k": 60.00555555555556,
+            "first_k": 59.525,
+            "early_k": 59.94583333333334,
+            "late_k": 60.06,
+            "change_recall": 35.49444673171012,
+            "score_mae": 2.247037037037037,
+            "agreement": 93.195,
+            "cost_ratio": 0.39387576544704567,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "sequential": {
+            "regret": 1.000000000000001,
+            "accuracy": 58.16666666666666,
+            "prefix_regret": 0.9220370370370381,
+            "mean_k": 60.00555555555556,
+            "first_k": 140.775,
+            "early_k": 87.18833333333333,
+            "late_k": 38.83083333333333,
+            "change_recall": 26.15660695307489,
+            "score_mae": 2.269254854506425,
+            "agreement": 91.36851851851854,
+            "cost_ratio": 0.39925299736844766,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0008333333333333333
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.5316666666666651,
+          "allocation_only_interval": [
+            -0.7866666666666654,
+            -0.27499999999999847
+          ],
+          "per_stream_pp": {
+            "10": -1.2766666666666666,
+            "11": 0.2133333333333364
+          }
+        }
+      },
+      "hotpot": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.6616666666666666,
+            "accuracy": 57.505,
+            "prefix_regret": 1.197023809523809,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.207105943152456,
+            "score_mae": 4.2371428571428575,
+            "agreement": 90.03166666666668,
+            "cost_ratio": 0.38095170538050055,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.809999999999999,
+            "accuracy": 58.35666666666667,
+            "prefix_regret": 0.7958333333333323,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 35.468346253229974,
+            "score_mae": 2.7895238095238097,
+            "agreement": 93.76785714285714,
+            "cost_ratio": 0.382066550113056,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9616666666666663,
+            "accuracy": 58.205,
+            "prefix_regret": 0.9053571428571425,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 33.671834625323,
+            "score_mae": 3.035,
+            "agreement": 93.21166666666666,
+            "cost_ratio": 0.3818869052116074,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.5666666666666667,
+            "accuracy": 57.6,
+            "prefix_regret": 1.118571428571428,
+            "mean_k": 71.09214285714286,
+            "first_k": 70.67,
+            "early_k": 70.99125,
+            "late_k": 71.19375,
+            "change_recall": 23.909431524547802,
+            "score_mae": 4.007738095238095,
+            "agreement": 90.64702380952382,
+            "cost_ratio": 0.41052734734460855,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.8466666666666669,
+            "accuracy": 58.32,
+            "prefix_regret": 0.8085714285714277,
+            "mean_k": 71.09214285714286,
+            "first_k": 70.67,
+            "early_k": 70.99125,
+            "late_k": 71.19375,
+            "change_recall": 40.463436692506455,
+            "score_mae": 2.6596428571428565,
+            "agreement": 94.28202380952382,
+            "cost_ratio": 0.41176855306155175,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.0166666666666668,
+            "accuracy": 58.15,
+            "prefix_regret": 0.9380952380952379,
+            "mean_k": 71.09214285714286,
+            "first_k": 70.67,
+            "early_k": 70.99125,
+            "late_k": 71.19375,
+            "change_recall": 38.741602067183464,
+            "score_mae": 2.8417857142857144,
+            "agreement": 93.86202380952382,
+            "cost_ratio": 0.4117933455505938,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "sequential": {
+            "regret": 1.0950000000000015,
+            "accuracy": 58.07166666666666,
+            "prefix_regret": 0.7865476190476197,
+            "mean_k": 71.09214285714286,
+            "first_k": 89.175,
+            "early_k": 86.59,
+            "late_k": 56.3975,
+            "change_recall": 27.746511627906976,
+            "score_mae": 2.510370570511513,
+            "agreement": 92.37345238095237,
+            "cost_ratio": 0.4112588767524153,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.003571428571428571
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 0.24833333333333496,
+          "allocation_only_interval": [
+            0.025000000000001858,
+            0.4916666666666679
+          ],
+          "per_stream_pp": {
+            "20": 0.7366666666666688,
+            "21": -0.239999999999999
+          }
+        },
+        "counts_by_child": [
+          89.175,
+          75.385,
+          107.17,
+          74.63,
+          56.415,
+          80.265,
+          47.965,
+          55.71,
+          109.44,
+          73.545,
+          51.06,
+          52.19,
+          47.785,
+          74.555
+        ]
+      },
+      "mixed": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.4883333333333284,
+            "accuracy": 71.67833333333334,
+            "prefix_regret": 1.2873809523809507,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.04205983468656,
+            "score_mae": 3.6680952380952374,
+            "agreement": 89.08238095238096,
+            "cost_ratio": 0.4409017249867557,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.8566666666666606,
+            "accuracy": 72.31,
+            "prefix_regret": 0.8119047619047602,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 29.865682832272697,
+            "score_mae": 3.314047619047619,
+            "agreement": 90.86595238095238,
+            "cost_ratio": 0.43246663783410966,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9549999999999937,
+            "accuracy": 72.21166666666667,
+            "prefix_regret": 0.9230952380952363,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 29.040862043742226,
+            "score_mae": 3.3530952380952375,
+            "agreement": 90.71928571428572,
+            "cost_ratio": 0.43236405517708787,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.2083333333333284,
+            "accuracy": 71.95833333333333,
+            "prefix_regret": 1.0233333333333319,
+            "mean_k": 82.32214285714286,
+            "first_k": 81.905,
+            "early_k": 82.1125,
+            "late_k": 82.5375,
+            "change_recall": 27.540414015068396,
+            "score_mae": 3.279761904761904,
+            "agreement": 90.34214285714286,
+            "cost_ratio": 0.493298631912036,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.7583333333333286,
+            "accuracy": 72.40833333333335,
+            "prefix_regret": 0.7195238095238081,
+            "mean_k": 82.32214285714286,
+            "first_k": 81.905,
+            "early_k": 82.1125,
+            "late_k": 82.5375,
+            "change_recall": 39.79818594104309,
+            "score_mae": 2.8549999999999995,
+            "agreement": 92.4692857142857,
+            "cost_ratio": 0.48198301024856166,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 0.7766666666666617,
+            "accuracy": 72.39,
+            "prefix_regret": 0.748571428571427,
+            "mean_k": 82.32214285714286,
+            "first_k": 81.905,
+            "early_k": 82.1125,
+            "late_k": 82.5375,
+            "change_recall": 39.36808755760369,
+            "score_mae": 2.8747619047619044,
+            "agreement": 92.39857142857143,
+            "cost_ratio": 0.48206169797368764,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "sequential": {
+            "regret": 0.4299999999999981,
+            "accuracy": 72.73666666666666,
+            "prefix_regret": 0.2940476190476185,
+            "mean_k": 82.32214285714286,
+            "first_k": 162.18,
+            "early_k": 124.885,
+            "late_k": 68.1825,
+            "change_recall": 31.98957647575159,
+            "score_mae": 2.7258689300754115,
+            "agreement": 91.42333333333332,
+            "cost_ratio": 0.4996201103288635,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": -0.32833333333333037,
+          "allocation_only_interval": [
+            -0.5249999999999971,
+            -0.11666666666666399
+          ],
+          "per_stream_pp": {
+            "30": -0.8199999999999952,
+            "31": 0.16333333333333433
+          }
+        },
+        "counts_by_child": [
+          162.18,
+          87.59,
+          70.595,
+          83.56,
+          35.965,
+          61.06,
+          75.305
+        ]
+      },
+      "additional": {
+        "arms": {
+          "fixed60_random": {
+            "regret": 1.478333333333333,
+            "accuracy": 58.02166666666667,
+            "prefix_regret": 1.5673148148148144,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 20.376113233089978,
+            "score_mae": 3.5636111111111113,
+            "agreement": 90.7800925925926,
+            "cost_ratio": 0.3809367774452281,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_surprise": {
+            "regret": 0.5866666666666677,
+            "accuracy": 58.91333333333334,
+            "prefix_regret": 1.0056481481481478,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 45.19903302228884,
+            "score_mae": 1.915092592592592,
+            "agreement": 95.20916666666666,
+            "cost_ratio": 0.38179255091301206,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "fixed60_volatility": {
+            "regret": 0.9366666666666665,
+            "accuracy": 58.56333333333334,
+            "prefix_regret": 1.397962962962962,
+            "mean_k": 60.0,
+            "first_k": 60.0,
+            "early_k": 60.0,
+            "late_k": 60.0,
+            "change_recall": 39.96458444132863,
+            "score_mae": 2.437129629629629,
+            "agreement": 94.06731481481482,
+            "cost_ratio": 0.38170446485163934,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_random": {
+            "regret": 1.5416666666666663,
+            "accuracy": 57.95833333333334,
+            "prefix_regret": 1.5724999999999993,
+            "mean_k": 63.7,
+            "first_k": 63.23,
+            "early_k": 63.64583333333334,
+            "late_k": 63.755,
+            "change_recall": 21.6159333752357,
+            "score_mae": 3.501111111111111,
+            "agreement": 90.94222222222223,
+            "cost_ratio": 0.39022090665770665,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_surprise": {
+            "regret": 0.6850000000000007,
+            "accuracy": 58.81500000000001,
+            "prefix_regret": 1.0709259259259256,
+            "mean_k": 63.7,
+            "first_k": 63.23,
+            "early_k": 63.64583333333334,
+            "late_k": 63.755,
+            "change_recall": 45.547908910699604,
+            "score_mae": 1.961203703703703,
+            "agreement": 94.99953703703704,
+            "cost_ratio": 0.3913107883104463,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "matched_volatility": {
+            "regret": 1.1833333333333333,
+            "accuracy": 58.31666666666667,
+            "prefix_regret": 1.3700925925925918,
+            "mean_k": 63.7,
+            "first_k": 63.23,
+            "early_k": 63.64583333333334,
+            "late_k": 63.755,
+            "change_recall": 40.96282454189431,
+            "score_mae": 2.4370370370370362,
+            "agreement": 94.05425925925927,
+            "cost_ratio": 0.3911972176470837,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.0
+          },
+          "sequential": {
+            "regret": 1.2233333333333365,
+            "accuracy": 58.276666666666664,
+            "prefix_regret": 0.7186111111111121,
+            "mean_k": 63.7,
+            "first_k": 104.675,
+            "early_k": 76.27333333333334,
+            "late_k": 56.94583333333333,
+            "change_recall": 28.720673983464685,
+            "score_mae": 2.11294611240159,
+            "agreement": 92.38805555555555,
+            "cost_ratio": 0.390122502463641,
+            "cap_fraction": 0.0,
+            "zero_fraction": 0.009722222222222222
+          }
+        },
+        "minus_matched_surprise": {
+          "mean_pp": 0.5383333333333361,
+          "allocation_only_interval": [
+            0.34000000000000197,
+            0.7350000000000024
+          ],
+          "per_stream_pp": {
+            "12": 0.1266666666666691,
+            "13": 0.9500000000000028
+          }
+        },
+        "counts_by_child": [
+          104.675,
+          108.065,
+          70.98,
+          73.505,
+          26.4,
+          74.015,
+          60.635,
+          33.85,
+          58.19,
+          93.14,
+          58.15,
+          43.32,
+          66.98,
+          65.935,
+          45.35,
+          33.82,
+          67.675,
+          61.915
+        ]
+      }
+    }
+  }
+}

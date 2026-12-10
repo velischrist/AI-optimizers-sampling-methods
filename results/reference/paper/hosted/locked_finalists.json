@@ -1,0 +1,142 @@
+{
+  "full_s51": {
+    "seed": 51,
+    "arm": "full",
+    "selected_index": 7,
+    "selected_candidate": "Answer the question by performing multi-hop reasoning across the supplied passages. Identify relevant information from multiple passages, connect them logically, and derive the answer. Ensure your final answer exactly matches the wording of the gold answer by directly quoting or replicating the exact phrase from the passages. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "random_s51": {
+    "seed": 51,
+    "arm": "random",
+    "selected_index": 8,
+    "selected_candidate": "Answer the question using the information from the supplied passages. If the gold answer is not explicitly stated in a single passage, identify and combine relevant information from multiple passages to derive the correct answer. Before providing the final answer, ensure that the exact short answer phrase matches the gold answer by tracing it back to the passage(s) that contain it. If the gold answer is a number, ensure that only the numeric value is returned, without any surrounding text or units. Return only the short answer, without explanation or additional information.",
+    "stop_reason": "task_budget"
+  },
+  "volatility_s51": {
+    "seed": 51,
+    "arm": "volatility",
+    "selected_index": 14,
+    "selected_candidate": "Answer the question using the supplied passages by performing multi-hop reasoning. Identify and synthesize information from multiple passages as needed to arrive at the correct answer. Return only the short answer, without explanation, and ensure it exactly matches the gold answer in normalization. This includes removing any extra words, using the exact form, and precise phrasing as provided in the gold answer. If the gold answer is a proper noun or specific term, use it verbatim, including any geographic qualifiers or state names. If the answer is a time period, use the exact start and end years or terms as provided in the gold answer. Always verify that your answer is supported by the information across the passages, not just a single one. Pay special attention to answers that are years, names, or specific terms, ensuring that they are extracted without any additional text or context. Do not infer or add any information not explicitly present in the passages.",
+    "stop_reason": "task_budget"
+  },
+  "bayes_s51": {
+    "seed": 51,
+    "arm": "bayes",
+    "selected_index": 5,
+    "selected_candidate": "Answer the question using the supplied passages. Return only the exact short answer, without any additional words, explanations, or clarifications. Ensure that your answer matches the gold answer exactly in wording and length, including all necessary qualifiers such as states, counties, or other contextual details. If the answer requires a full name or specific location, ensure it is fully qualified based on the passage information. Be mindful of alternate forms of nationalities or descriptors (e.g., 'American' vs. 'United States') and use the form that exactly matches the gold answer.",
+    "stop_reason": "task_budget"
+  },
+  "agent_s51": {
+    "seed": 51,
+    "arm": "agent",
+    "selected_index": 2,
+    "selected_candidate": "Answer the question using the supplied passages. Carefully read and analyze all passages to identify relevant information. If the answer requires combining information from multiple passages, ensure that all necessary details are correctly extracted and logically synthesized. Return only the short answer, without explanation, and ensure it exactly matches the gold answer in normalization, including proper nouns and titles. Avoid paraphrasing or generalizing the answer.",
+    "stop_reason": "error"
+  },
+  "full_s52": {
+    "seed": 52,
+    "arm": "full",
+    "selected_index": 3,
+    "selected_candidate": "Answer the question using only the information explicitly stated in the supplied passages. Do not use prior knowledge or assumptions. Return only the short answer, without explanation. Ensure the answer is directly supported by the passages and matches the gold answer exactly.",
+    "stop_reason": "task_budget"
+  },
+  "random_s52": {
+    "seed": 52,
+    "arm": "random",
+    "selected_index": 12,
+    "selected_candidate": "Answer the question using only the information from the supplied passages. If the answer is a time period, identify the exact start and end dates or years from the passage. Perform multi-hop reasoning across the passages, if necessary, to extract the precise answer. If the gold answer is a full name or title not explicitly stated in the passage, infer it from context or related information provided in the passage. Extract only the exact answer without including any additional details, names, or context. When the answer is a numerical value or short term, ensure it matches the gold answer exactly in wording and form, including the correct case and format. Return only the short answer, without explanation or synthesis beyond the exact answer required by the question. Ensure the answer matches the gold answer exactly in wording and form, including full names, titles, and numerical values when required.",
+    "stop_reason": "task_budget"
+  },
+  "volatility_s52": {
+    "seed": 52,
+    "arm": "volatility",
+    "selected_index": 13,
+    "selected_candidate": "Answer the question using the supplied passages. You may need to combine information from multiple passages to form the correct answer. Identify relevant entities and relationships across the passages to synthesize the final answer. Return only the exact numerical value or short phrase that matches the gold answer precisely, without any additional text or explanation.",
+    "stop_reason": "task_budget"
+  },
+  "bayes_s52": {
+    "seed": 52,
+    "arm": "bayes",
+    "selected_index": 12,
+    "selected_candidate": "Answer the question using the supplied passages. You must perform multi-hop reasoning by connecting information from multiple passages to arrive at the correct answer. First, identify the specific entities and relationships directly mentioned in the question. Then, locate and extract relevant information from all passages, ensuring that the information is logically connected and directly supports the answer. Cross-check all relevant passages to confirm that the answer is consistent across all sources. Avoid inferring information not explicitly stated or implied by the logical relationships in the passages. If a passage contains a name or event that is not directly relevant to the question, disregard it. When the question asks for a country or nationality, return the most specific and accurate term directly mentioned in the passages (e.g., 'American' rather than 'United States' if that is the exact term used). When the question asks for a year, return only the year (e.g., '1856') and not the full date. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "agent_s52": {
+    "seed": 52,
+    "arm": "agent",
+    "selected_index": 1,
+    "selected_candidate": "Answer the question using the supplied passages. Identify the exact short answer by extracting only the specific term or phrase that directly answers the question, without including additional details, names, or context. Ensure the answer matches the gold answer in normalization and is as concise as possible. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "full_s53": {
+    "seed": 53,
+    "arm": "full",
+    "selected_index": 4,
+    "selected_candidate": "Answer the question by synthesizing information from multiple passages as needed. Use the passages to identify relevant evidence, connect ideas across them, and derive the correct answer. Ensure your answer matches the gold answer exactly in phrasing, including hyphenation, capitalization, and punctuation. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "random_s53": {
+    "seed": 53,
+    "arm": "random",
+    "selected_index": 12,
+    "selected_candidate": "Answer the question using the supplied passages. Identify the most relevant information from multiple passages, even if they are not directly connected, and synthesize the correct answer based on the combined evidence. If the question asks whether something is true or false, return 'yes' or 'no' based on the evidence. Otherwise, provide the exact factual answer derived from the passages, including all necessary descriptors (e.g., 'men's basketball') to match the gold answer precisely. Ensure that your answer is based on the combined evidence from all relevant passages and not just a single passage. If the answer is a named entity or specific title, return it in quotes as in the gold answer. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "volatility_s53": {
+    "seed": 53,
+    "arm": "volatility",
+    "selected_index": 13,
+    "selected_candidate": "Answer the question using only the information provided in the supplied passages. Identify and extract the specific entities or relationships required to answer the question, and trace the logical connections across passages to derive the answer through multi-step reasoning. Ensure your answer is directly supported by the passages, avoiding assumptions or generalizations. Return only the exact short answer as specified in the gold answer, without any additional text, explanation, or formatting.",
+    "stop_reason": "task_budget"
+  },
+  "bayes_s53": {
+    "seed": 53,
+    "arm": "bayes",
+    "selected_index": 13,
+    "selected_candidate": "Answer the question using the supplied passages. If the gold answer is a specific part of a larger term or phrase (e.g., a year from a full date), return only the specific part. For instance, if the passage mentions '30 August 1856' and the gold answer is '1856', return '1856'. If the passage mentions 'Norse mythology' and the gold answer is 'Norse', return 'Norse'. Avoid returning any additional information or context that is not explicitly the gold answer. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "agent_s53": {
+    "seed": 53,
+    "arm": "agent",
+    "selected_index": 1,
+    "selected_candidate": "Answer the question using the supplied passages. Identify and chain relevant information across multiple passages to form a complete and accurate answer. Ensure that your final answer is the exact normalized form of the gold answer, including titles and specific roles. Return only the short answer, without explanation.",
+    "stop_reason": "task_budget"
+  },
+  "full_s54": {
+    "seed": 54,
+    "arm": "full",
+    "selected_index": 5,
+    "selected_candidate": "Answer the question using the supplied passages. You may need to combine information from multiple passages to arrive at the correct answer. Return only the exact short answer, without any additional details, names, or descriptions. Ensure that your answer matches the gold answer exactly in terms of content and format. When the answer requires identifying a type or category (e.g., 'pale lager'), extract that specific type from the passage rather than a brand, name, or other descriptor.",
+    "stop_reason": "task_budget"
+  },
+  "random_s54": {
+    "seed": 54,
+    "arm": "random",
+    "selected_index": 11,
+    "selected_candidate": "Answer the question using the supplied passages. Identify and synthesize relevant information from multiple passages as needed. Return only the short answer, without explanation, ensuring it exactly matches the gold answer in normalization. Prioritize exact name, title, and numerical normalization (e.g., 'Yarrow and Stookey' instead of 'Peter Yarrow and Noel Paul Stookey', or 'All-NBA Team' instead of 'NBA All-Star Game and All-NBA Team once, both in the 2003–04 season', and 'eight' instead of 'eight teams' or 'with eight teams'). When the gold answer is a date range or duration, ensure the format matches exactly (e.g., '1874 until 1994' instead of 'from 1874 until 1994'). Avoid including any additional details or full names unless explicitly required by the gold answer. Do not infer or rephrase the answer; strictly extract and return the exact normalized form as specified in the gold answer.",
+    "stop_reason": "task_budget"
+  },
+  "volatility_s54": {
+    "seed": 54,
+    "arm": "volatility",
+    "selected_index": 12,
+    "selected_candidate": "Answer the question using the supplied passages. Identify the relevant information from multiple passages if needed, and return only the short answer, without explanation. Ensure that the answer exactly matches the gold answer in terms of name, including full names and alternate names, and avoid using nicknames or informal variations unless explicitly stated in the passages. If the answer is an entity, return the full name of the entity as it appears in the passages. If the answer is a date, return the exact year as specified in the gold answer, even if the passage provides a full date (e.g., return '1856' if the gold answer is '1856' and the passage states '30 August 1856'). If the answer is a comparison, return the exact value or entity as specified in the gold answer. When the gold answer is a phrase or title, return the exact phrase or title as it appears in the gold answer, ensuring that it is not paraphrased or generalized.",
+    "stop_reason": "task_budget"
+  },
+  "bayes_s54": {
+    "seed": 54,
+    "arm": "bayes",
+    "selected_index": 13,
+    "selected_candidate": "Answer the question using the supplied passages. Return only the exact short answer, without any additional context, descriptions, or titles. Ensure the answer matches the gold answer precisely, including case sensitivity and formatting.",
+    "stop_reason": "task_budget"
+  },
+  "agent_s54": {
+    "seed": 54,
+    "arm": "agent",
+    "selected_index": 6,
+    "selected_candidate": "Answer the question using the supplied passages. Return only the short answer, ensuring it matches the gold answer exactly in normalized form. Do not include any additional words, phrases, or explanations. If the answer is a number, return it as a plain number without any labels, descriptions, or units. If the answer is a name, return it as it appears in the passages. If the answer is a date or time range, return it in the exact format used in the passages. Avoid adding prepositions, articles, or other words that are not part of the gold answer. Ensure the final answer is a single, exact match to the gold answer, without any surrounding text or context.",
+    "stop_reason": "task_budget"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "amendment": 4,
+  "date": "2026-12-09",
+  "reason": "Overnight TimeoutError/URLError consumed conservative per-attempt bounds inside a one-attempt batch reservation, incorrectly surfacing as dollar_cap despite remaining run funds.",
+  "recovered_runs": [
+    "bayes_s52",
+    "bayes_s53",
+    "bayes_s54",
+    "agent_s54",
+    "agent_s53",
+    "random_s54",
+    "random_s53",
+    "volatility_s53",
+    "volatility_s54",
+    "full_s54"
+  ],
+  "change": "Each task attempt retains its own atomic monetary reservation; reuse saved successful observations and retain all uncertain costs. Defer new jobs after persistent network failure.",
+  "unchanged": "3000-task ceiling, models, seeds, policies, caps, test panel. Agent s51 turn-limit failure is retained; it is not an infrastructure recovery."
+}

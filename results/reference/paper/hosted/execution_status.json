@@ -1,0 +1,9 @@
+{
+  "status": "audited",
+  "n_finalists": 20,
+  "expected_runs": 20,
+  "audit_cells": 6300,
+  "all_runs_reached_task_ceiling": false,
+  "suite_charged_usd": 18.15108335500001,
+  "project_charged_usd": 47.70634333499984
+}

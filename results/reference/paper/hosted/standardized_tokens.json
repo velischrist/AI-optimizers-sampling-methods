@@ -1,0 +1,106 @@
+{
+  "input_usd_per_million": 0.12,
+  "output_usd_per_million": 0.24,
+  "runs": {
+    "full_s51": {
+      "input_tokens": 4375947,
+      "output_tokens": 30189,
+      "source_sha256": "542fd970495b55364ce78aa631287decc7ddb7d6153a059f01340450ec252ac2"
+    },
+    "random_s51": {
+      "input_tokens": 5004348,
+      "output_tokens": 48950,
+      "source_sha256": "2cc9ec9d650d7f2199ec3728d40298b0ec42827b3c99865a3997d7dbccd68b34"
+    },
+    "volatility_s51": {
+      "input_tokens": 4981904,
+      "output_tokens": 41605,
+      "source_sha256": "de3eed95f321e336f62b027487c8edfff3c89b17a3fde3bb59af4e8cb80c3618"
+    },
+    "bayes_s51": {
+      "input_tokens": 4559111,
+      "output_tokens": 41343,
+      "source_sha256": "c22bc6c5c08a0bd944b13cb0b409e6c4390418f4ef0e95122aaf62143c695195"
+    },
+    "agent_s51": {
+      "input_tokens": 2530185,
+      "output_tokens": 20521,
+      "source_sha256": "51fcaab24fc6feb8cfd8d0e687ec365d09ce5f474bd958379bd4a2a4c2ed650a"
+    },
+    "full_s52": {
+      "input_tokens": 4224131,
+      "output_tokens": 31821,
+      "source_sha256": "97c60386f403e9f4b49060bae156cdbe5b69c07ea78a1527e94561a06068ecc0"
+    },
+    "random_s52": {
+      "input_tokens": 5084226,
+      "output_tokens": 50772,
+      "source_sha256": "e35f15f59fdc286619f07c6925bb1f3507b6c1c7f3d535af5ac282aed5904e4e"
+    },
+    "volatility_s52": {
+      "input_tokens": 5244843,
+      "output_tokens": 53734,
+      "source_sha256": "48b46b03046cbac423ded6af71d9952b8c216dca7e135cc5ce5a4a4c412d0c15"
+    },
+    "bayes_s52": {
+      "input_tokens": 4510885,
+      "output_tokens": 37917,
+      "source_sha256": "2fe4cb84b0fe9dd7bf3719d1dbd4aba6257dff68d363e328899da6612b5edad7"
+    },
+    "agent_s52": {
+      "input_tokens": 4821465,
+      "output_tokens": 41572,
+      "source_sha256": "ebf0511c619d7fb4cb31ae44ed6319ea8d92b629ef23f26db56a9df27aa19489"
+    },
+    "full_s53": {
+      "input_tokens": 4294475,
+      "output_tokens": 27817,
+      "source_sha256": "cc10c7f0b49131fdd431e3269882fc6c7ed2e194604e72e1420fd193e9b16617"
+    },
+    "random_s53": {
+      "input_tokens": 5200180,
+      "output_tokens": 54237,
+      "source_sha256": "751a13d6b735eea6277d169378f98022315b2059f0c02ba2a79605daf5c3473b"
+    },
+    "volatility_s53": {
+      "input_tokens": 4829688,
+      "output_tokens": 43627,
+      "source_sha256": "c98e97ce8de8d2b44fc7e8dab1842a45224d013831ce2564b6b5c4c0e1d9a58b"
+    },
+    "bayes_s53": {
+      "input_tokens": 4442450,
+      "output_tokens": 29810,
+      "source_sha256": "6e8e0ec1ad7209adcaa312b28e91f46f62e37a9e2367a4edc11b09b028ebe0d6"
+    },
+    "agent_s53": {
+      "input_tokens": 4875341,
+      "output_tokens": 44851,
+      "source_sha256": "3acd0fc9746b4eb62322d0b59ca6e1e932d84682fd33afb632d76edc4d0fb1a4"
+    },
+    "full_s54": {
+      "input_tokens": 4262058,
+      "output_tokens": 26031,
+      "source_sha256": "63a6d7f266eab13198f15d7af70d033890b045832628dc9222929b1d1084fa1d"
+    },
+    "random_s54": {
+      "input_tokens": 4880777,
+      "output_tokens": 40844,
+      "source_sha256": "5b55eda45d8a786b4d57ce897df82acbcfe6f0cea4809b9defff9f7a3cbe57ba"
+    },
+    "volatility_s54": {
+      "input_tokens": 5050718,
+      "output_tokens": 49809,
+      "source_sha256": "d4c639b15fa74a99add76f53bbb89ce86a3b1df8270b3a37510f0935086de3f4"
+    },
+    "bayes_s54": {
+      "input_tokens": 4461873,
+      "output_tokens": 34473,
+      "source_sha256": "c8d8c5e12eb6443c05da8d96803a35339e659ecd42e3de437d20b07d6d8a466a"
+    },
+    "agent_s54": {
+      "input_tokens": 5024437,
+      "output_tokens": 49252,
+      "source_sha256": "792989035b0341e402e051f41fa7abc8bf89c3f8c409d9881d24bcdebc9bbc61"
+    }
+  }
+}

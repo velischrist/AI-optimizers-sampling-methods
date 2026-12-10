@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying FlipScout report when using this software."
+title: "FlipScout: Volatility-Guided Parent-Carry Sampling for Efficient Validation in GEPA"
+type: software
+authors:
+  - family-names: Christodoulou
+    given-names: Velissarios
+  - family-names: Dang
+    given-names: Luan Minh
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/velischrist/AI-optimizers-sampling-methods"
+preferred-citation:
+  type: report
+  title: "FlipScout: Volatility-Guided Parent-Carry Sampling for Efficient Validation in GEPA"
+  authors:
+    - family-names: Christodoulou
+      given-names: Velissarios
+    - family-names: Dang
+      given-names: Luan Minh
+  institution:
+    name: Stanford University
+  year: 2026
+  url: "https://github.com/velischrist/AI-optimizers-sampling-methods/blob/main/paper/main.pdf"

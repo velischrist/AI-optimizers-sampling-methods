@@ -1,0 +1,21 @@
+{
+  "amendment": 5,
+  "date": "2026-12-09",
+  "reason": "Standard FP8 endpoint exhausted all retries in both resumed searches with zero fresh completions; the priority endpoint succeeded on a representative neutral probe.",
+  "provider_before": "deepinfra/fp8",
+  "provider_after": "deepinfra/fp8/priority",
+  "advertised_model": "qwen/qwen3-14b",
+  "quantization": "fp8",
+  "standard_token_prices": {
+    "prompt": 1.2e-07,
+    "completion": 2.4e-07
+  },
+  "priority_token_prices": {
+    "prompt": 1.8e-07,
+    "completion": 3.6e-07
+  },
+  "source": "https://openrouter.ai/api/v1/models/qwen/qwen3-14b/endpoints",
+  "cost_reporting": "Normalize successful Qwen task/proposer token charges to common standard rates; retain actual sampler charges and report actual total spending separately. Serving implementation equivalence is not independently verified.",
+  "budget": "Atomic $19.90 total experiment cap including all earlier attempts and probes; $3 earmarked for audit. Unfinished run guards reallocated to $1.10 non-agent/$2.20 agent. Global project limit remains $50.",
+  "unchanged": "3000 task ceiling, models, quantization, decoding, seeds, selection policies, agent turn cap, and test panel. Existing successful observations are retained."
+}

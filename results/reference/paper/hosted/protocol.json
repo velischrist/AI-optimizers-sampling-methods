@@ -1,0 +1,96 @@
+{
+  "version": 8,
+  "arms": [
+    "full",
+    "random",
+    "volatility",
+    "bayes",
+    "agent"
+  ],
+  "seeds": [
+    51,
+    52,
+    53,
+    54
+  ],
+  "task": "qwen/qwen3-14b",
+  "provider": "deepinfra/fp8/priority",
+  "agent": "anthropic/claude-opus-5.5",
+  "task_budget": 3000,
+  "k": 120,
+  "fixture": "runs/agentic_research_reconstruction_20261201/fixture.json",
+  "splits": {
+    "proposal": 150,
+    "validation": 300,
+    "test": 300
+  },
+  "proposer": "research_hotpot.pack_reflection; structured diagnosis and instruction; 1024 tokens",
+  "seed_prompt": "Answer the question using the supplied passages. Return only the short answer, without explanation.",
+  "task_decoding": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "reasoning": false,
+    "max_tokens": 96
+  },
+  "bayes": {
+    "risk_limit": 0.067,
+    "future_weight": 4.0,
+    "cap_multiplier": 5.0
+  },
+  "agent_settings": {
+    "version": "v3",
+    "exploration": 24,
+    "discretionary": 96,
+    "coverage_floor": 16,
+    "effort": "high",
+    "turns": 8,
+    "tokens": 6144,
+    "seconds": 360,
+    "candidate_dollars": 1.5,
+    "strict_no_fallback": true
+  },
+  "search_caps": {
+    "full": 1.1,
+    "random": 1.1,
+    "volatility": 1.1,
+    "bayes": 1.1,
+    "agent": 2.2
+  },
+  "audit_cap": 3.0,
+  "audit_repeats": 1,
+  "suite_max_dollars": 19.9,
+  "search_group_cap": 16.9,
+  "primary": "Held-out normalized exact match of final selected prompt at 3000 task executions; report any cap/failure separately.",
+  "budget": "Counts task validation and parent/child proposal executions. Proposer and selector calls separately billed. Dollar guards are safety ceilings, not equal-dollar treatment.",
+  "stopping": "Before another proposal reserve six proposal task calls and a maximum candidate validation (300 full/Bayes, 120 others). No partial candidate solely to fill the execution ceiling.",
+  "failures": "Retain all calls and interrupted candidates; last completed candidate pool is audited, but failed/capped runs are labeled. Never silently replace a seed or substitute an arm.",
+  "transport": "Amendment 1: up to eight logged transport attempts; two concurrent searches. Reuse successful initial-candidate observations from the interrupted startup; retain their charges. Unknown interrupted requests conservatively charged. No child or test observations existed at amendment.",
+  "selector_transport": "Amendment 2 before agent runs: selector client retains one attempt, so its existing harness does not reserve eight full-price Opus requests per turn. Qwen task retries remain eight. No model or selection setting changes.",
+  "amendment_3": "Before held-out audit: common ceiling reduced to 3000 after actual costs and provider interruption. Replay saved logical observations to restore search exactly up to the amended stopping rule; no resampling of successful observations. Qwen 429 gets up to six groups of eight attempts, with 45-second waits between groups. No same recovery is applied to agent inference (no agent had started).",
+  "recovery_accounting": "Preserve charged failed transport attempts associated with each recovered logical call. Real archived retry charges were zero; this general case is tested with injected paid failures.",
+  "amendment_4": "Resume network-interrupted runs from saved observations. Task requests reserve independently per attempt, avoiding exhaustion of a one-attempt batch reservation during retry. All atomic run/global dollar limits remain. The suite defers unstarted jobs after a persistent task transport failure. Keep agent_s51 selection-limit failure as an experimental outcome.",
+  "amendment_5": "Standard DeepInfra FP8 exhausted all retries without a fresh evaluation; priority FP8 probe succeeded. Remaining requests and shared held-out audit use the priority tier of the same advertised Qwen3-14B model/provider/quantization. Preserve prior outcomes and report this serving change. Compare task-model costs at common standard token prices; report actual spending separately. Atomic aggregate ceiling remains $19.90, including probes and prior attempts; $3 is reserved for the audit. Reallocate per-run guards only for unfinished searches.",
+  "amendment_6": "After all twenty search endpoints were locked and before any held-out request, reduce every unique prompt audit from two passes to one complete 300-example pass. Remaining approved funds would leave effectively no reserve for a second pass. Preserve all methods, seeds, examples, and the $19.90 ceiling.",
+  "test": "All searches finish before audit; exact prompt hashes share one fresh 300-example test pass across arms/seeds. No search reads test outcomes.",
+  "inference": "Paired seed t intervals; four seeds are a pilot. Fixed shared test set; no general noninferiority claim.",
+  "old_runs": "New hosted Qwen3-14B block. Do not pool with Ollama Qwen3-8B or the mixed pilot.",
+  "gepa_commit": "0632cdb5dcc052e690eab439e1b4a7e3e9cfe407",
+  "hashes": {
+    "scripts/eval/final_paper_live.py": "f16c4297d7c1bc47b0b52cc9ac6e12b857605ae4e32351dd73457a19c4fc89cc",
+    "runs/agentic_research_reconstruction_20261201/fixture.json": "2c64b0053ae5f2507432be818fc0915faa9db9d1f60529aef15d7160d7155ee7",
+    "runs/final_paper_live_20261208/prices.json": "8f782e1b85909df3bbb1aeaaf02e37078a7bff6693b96bfc10ae03d72a67a975",
+    "scripts/eval/research_hotpot.py": "fb45348a9ebb21e16180a2d1212732bbea0381a90d33e46123cbad1d969f7af7",
+    "dataplane/research_sampler.py": "4a7dc7260ff856b503ce069e15fb50559b8c8f07aaa6d74c5fe178fa4a2c7268",
+    "dataplane/research_transport.py": "fa18ec42291c385f9fb129b9f983b7f738bd07764c283e3d06a945f79ddd8c5e",
+    "dataplane/uncertainty_bayes.py": "d21fa2b21c3ef1c1e524d4878b92fa9587cd46520e3202277994fcf359a155c7",
+    "dataplane/maintained_agent.py": "be4f51450458b8ceb1e02e3a1da82c4248e7d48c0d360b304d1f9b6139c044fb",
+    "dataplane/maintained_agent_v2.py": "54648425fcbfacd84eaf2ab0fb3f58b894dce41afc21be8bcd7e4b61fca2d3f9",
+    "dataplane/reconstruction_sampler.py": "1140a78ffbd944331208d1b8e801e06ce671931dc3904c820741a1814f3d0499",
+    "dataplane/reconstruction_sampler_v2.py": "7113c6fd0461195ba04f1e359d4e21f65ca91f8ca3ba8325598c14efa6cea521",
+    "dataplane/reconstruction_sampler_v3.py": "00decdfb4d596b48604620d19304d2f633e931f869434718eb571a9e51befbb8",
+    "dataplane/change_sampler.py": "f6dba9c53f6c653a978fc4e6fbc6d2fb15729ec2b6a6d8815d8c82b06b05a807",
+    "dataplane/analysis_sandbox.py": "158e28245e448e138a08e713f5414fd3b82775acbfb528bc6b049a885a20889d",
+    "dataplane/agent_evidence.py": "f7220e60c148068e6cbf7c95ed0198ae397b364c455b067a8a060c2425b98819"
+  }
+}

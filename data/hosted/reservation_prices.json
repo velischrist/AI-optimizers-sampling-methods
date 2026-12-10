@@ -1,0 +1,12 @@
+{
+  "anthropic/claude-opus-5.5": {
+    "prompt": "6e-06",
+    "completion": "3.0000000000000004e-05",
+    "request": "0.0"
+  },
+  "qwen/qwen3-14b": {
+    "prompt": "1.7999999999999997e-07",
+    "completion": "3.5999999999999994e-07",
+    "request": "0.0"
+  }
+}
