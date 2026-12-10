@@ -32,6 +32,12 @@ def main():
         estimates.append(estimate)
         changes = sum(score != inherited[i] for i, score in zip(selected, measured))
         print(f"{child:5}  {parent:6}  {len(selected):8}  {n_items-len(selected):9}  {changes:16}")
+        if child == 1:
+            changed = next((i for i in selected if estimate[i] != inherited[i]), None)
+            if changed is not None:
+                print(f"  Retested question {changed}: {inherited[changed]:.0f} → {estimate[changed]:.0f}.")
+            skipped = next(i for i in range(n_items) if i not in selected)
+            print(f"  Skipped question {skipped}: carried score {estimate[skipped]:.0f} from parent {parent}.")
 
 
 if __name__ == "__main__":
