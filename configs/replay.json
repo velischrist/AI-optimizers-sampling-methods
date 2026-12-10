@@ -1,0 +1,21 @@
+{
+  "racing_trials": 3000,
+  "warmup_candidates": 4,
+  "search_items": 150,
+  "held_out_items": 150,
+  "parent_selection_draws": 50,
+  "noise_draws": 300,
+  "noise_pool_size": 11,
+  "sampler_comparison": {
+    "optimizer_seeds": [
+      20,
+      21
+    ],
+    "draws": 5,
+    "items": 300,
+    "budget": 60,
+    "shared_exploration": 12,
+    "chosen_items": 48,
+    "minimum_per_carried_group": 16
+  }
+}

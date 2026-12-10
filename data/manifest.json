@@ -1,0 +1,36 @@
+{
+  "source_repository": "https://github.com/velischrist/sampler",
+  "source_commit": "86fd5d21daa65e4d192c9bcbc0e57502225c7165",
+  "artifacts": [
+    {
+      "path": "data/hotpot_fixture.json.gz",
+      "sha256": "2e0a052d1eb20b304cac1846917566eb566fa782cb007057aa8690890e6a8983",
+      "bytes": 1638816
+    },
+    {
+      "path": "data/hotpot_qwen3_8b_oracle_r10.jsonl",
+      "sha256": "56cafe187a90eb0322cd1bb2d66ddc0a9e8dbfd94224856c1692f87f76133ec5",
+      "bytes": 612090
+    },
+    {
+      "path": "data/live_mid_matrix.json.gz",
+      "sha256": "2491c1b96dab1ea51b25b279859dba20fd70685432def0d03bf68e007453bdf0",
+      "bytes": 74702
+    },
+    {
+      "path": "data/parent_trajectories.json",
+      "sha256": "f92df0c23174ecc3ee8e445aee0649a39a40806a7c62f64a0aa77fe3cdc621ad",
+      "bytes": 75921
+    }
+  ],
+  "missing": [
+    "Raw Qwen3-14B sampler comparison run bundle, sampler responses, price catalog and method freeze",
+    "Raw sixteen live run directories (only aggregate and per-seed summaries are included)"
+  ],
+  "artifact_origins": {
+    "data/hotpot_fixture.json.gz": "experiments/qwen_warm_long/fixture.json.gz",
+    "data/hotpot_qwen3_8b_oracle_r10.jsonl": "data/hotpot_qwen3_8b_oracle_r10.jsonl",
+    "data/live_mid_matrix.json.gz": "experiments/race_bench/live_mid_matrix.json.gz",
+    "data/parent_trajectories.json": "experiments/carry_race/qwen3_8b_mid_full.json"
+  }
+}
