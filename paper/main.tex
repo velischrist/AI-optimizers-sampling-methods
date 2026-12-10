@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+
+\title{FlipScout: Volatility-Guided Parent-Carry Sampling for Efficient Validation in GEPA}
+
+\author{Velissarios Christodoulou \and Luan Minh Dang\\Stanford University\\
+{\small\normalfont\href{https://github.com/velischrist/AI-optimizers-sampling-methods}{\nolinkurl{github.com/velischrist/AI-optimizers-sampling-methods}}}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Optimizers, like GEPA, use a validation set to evaluate proposed candidates and
+select parents, and eventually a winner. Validation accounted for 85\% of GEPA's 
+search task executions in local HotpotQA runs. We introduce FlipScout, a parent-carry sampler that reuses a parent prompt's scores
+after an edit. FlipScout prioritizes re-tests based on historical volatility, favoring questions
+that earlier prompts sometimes answered correctly and sometimes missed. 
+We compare this rule with random sampling, adaptive surprise, Bayesian sampling, and LLM selectors. 
+
+Under fixed task-execution budgets, the sampler allows GEPA to evaluate twice as many
+prompts as full validation in two live studies. Mean test accuracy increased by 1.58
+percentage points locally and 1.83 points in hosted runs. On fixed HotpotQA trajectories, replacing volatility ranking
+with random selection at the same budget increased finalist regret from 0.57 to
+1.93 percentage points. On those same trajectories, FlipScout reduced projected search cost
+by 62\% relative to full validation.
+\end{abstract}
+
+\section{Introduction}
+In four local HotpotQA runs, validation accounted for 84.6\% (12,300 out of 14,538) of GEPA's
+question-answering calls after the initial prompt evaluation. Out of those 12,300
+validation tasks, only 712 (5.8\%) had a different score from the parent prompt. This suggest
+that we could use the parent score as an initial estimate, and try to find those tasks that 
+are likely to change scores from parent to child, in order to make GEPA validation much for
+efficient. So, which questions are worth asking again after an edit? We call a change from
+correct to incorrect, or vice versa, a \emph{flip}. Our method, \textbf{FlipScout},
+uses historical volatility to choose which questions to retest and carries over the
+parent's scores on the rest. It spends most of its retest budget on questions that
+earlier prompts sometimes got right and sometimes got wrong, and picks the remaining
+retests at random.
+A single missed flip in GEPA matters even when it barely changes mean accuracy. This is because
+in GEPA, a prompt can lose on average but still be the only one to answer a particular question
+correctly, giving GEPA a reason to choose it as the parent of the next edit
+\citep{agrawal2026gepa}.
+
+We evaluate two choices behind FlipScout. First, does measuring fewer questions
+per edit let GEPA explore more prompts under a fixed execution budget and improve its test score? We test
+this in local and hosted live search. Second, does FlipScout's volatility ranking improve
+which prompt GEPA selects? To isolate the ranking, we replace it with uniform
+sampling at the same retest budget. We also compare FlipScout with Bayesian and
+language-model selectors.
+Finally, we study what happens to parent selection when racing stops a challenger early.
+
+\section{Related Work}
+One way to make evaluation cheaper is to ask fewer questions. For example,
+tinyBenchmarks uses a small set of questions to estimate how well a model would
+do on the full benchmark \citep{polo2024tinybenchmarks}. In GEPA, it also
+matters \emph{which} questions a prompt gets right, because GEPA uses those
+scores to choose the next prompt to edit \citep{agrawal2026gepa}. FlipScout
+starts with the parent's score on each question and uses earlier prompts' results
+to decide which questions to ask again.
+
+Another way to save calls is to stop testing a prompt early. Racing does this by
+testing candidates on the same examples and dropping those that look unlikely to 
+win \citep{maron1994hoeffding,birattari2002frace}. But what if the next question 
+is one that only this losing candidate gets right? GEPA would need this information when 
+choosing the next prompt to edit. Our hybrid method, thus, validates some additional questions 
+after racing stops, so those answers can still inform the choice of parent.
+
+\section{The FlipScout Sampler}
+GEPA uses a prompt's average score to rank it and its score on each question to
+decide which prompt to edit next. FlipScout tests the starting prompt on all
+$N$ validation questions. When GEPA edits a prompt, FlipScout retests the child
+on only $K$ questions and copies the parent's scores for the rest. In our live
+runs, we chose $K$ to be 120 out of of 300 questions.
+
+\paragraph{Which questions do we retest?} FlipScout ranks questions by
+\emph{historical volatility}. A question ranks high when earlier prompts sometimes
+got it right and sometimes got it wrong. For each edit, FlipScout first picks one
+fifth of its retests at random, so even a question that earlier prompts always got
+right can be checked again. It fills the remaining four fifths with the
+highest-ranked questions still available.
+
+For each question $i$, FlipScout counts how many times it has tested the question
+($n_i$) and how many of those answers were correct ($s_i$). From these counts it estimates the fraction of correct answers,
+$m_i$, then uses $m_i$ to compute the ranking score, $v_i$.
+\begin{equation}
+m_i=\frac{1+s_i}{2+n_i}, \qquad v_i=2m_i(1-m_i).
+\end{equation}
+FlipScout ranks the remaining questions by $v_i$, highest first. This gives
+priority to questions whose $m_i$ is closest to one half. In the live
+runs, FlipScout picked 24 questions at random, then took the 96 highest-ranked
+questions from those left, breaking ties with a seeded shuffle. All counts come
+from answers observed before testing the child prompt.
+
+\paragraph{Which scores do we carry over?} For each of the 120 retested
+questions, FlipScout records the child's own score ($1$ for correct and $0$ for
+incorrect). For each of the other 180, it copies the parent's score on that same
+question. If $S_c$ is the set of questions retested on child $c$ and $p(c)$ is
+its parent, the score GEPA uses is
+\begin{equation}
+\widehat y_{c,i}=\begin{cases}
+y_{c,i},&i\in S_c,\\
+\widehat y_{p(c),i},&i\notin S_c.
+\end{cases}
+\end{equation}
+If the parent also skipped a question, the child inherits the score from the
+last time that question was tested along this line of edits. That score can be
+out of date until the question is tested again. Only fresh answers update
+$n_i$ and $s_i$. 
+
+\section{Evaluating FlipScout}
+\subsection{FlipScout versus full validation}
+\label{sec:newlive}
+We first tested whether FlipScout can help GEPA achieve better results than running full validation.
+We ran GEPA on HotpotQA \citep{yang2018hotpotqa} with the same budget of
+question-answering calls for each validation policy tested. FlipScout re-tested
+120 of 300 validation questions per edit. With FlipScout, GEPA tried nearly twice
+as many prompts as it did with full validation, both locally and in hosted
+search (Tables~\ref{tab:live} and~\ref{tab:hosted}). Mean test accuracy rose
+by 1.58 percentage points locally and 1.83 percentage points in hosted search.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Candidates & Rollouts/challenger & Test (\%) & $\Delta$ vs.\ full (pp)\\
+\midrule
+Full validation & 11.25 & 300.0 & 57.83 & ---\\
+Racing & 14.75 & 192.5 & 58.08 & $+0.25$\\
+FlipScout ($K=120$) & 22.25 & 120.0 & 59.42 & $+1.58$\\
+Hybrid & 14.75 & 199.6 & 58.25 & $+0.42$\\
+\bottomrule
+\end{tabular}
+\caption{Local HotpotQA search with Qwen3-8B. Each run had a budget of 4,000 task calls.
+Results average four seeds. Rollouts per challenger include confirmation and extra retests.}
+\label{tab:live}
+\end{table*}
+
+\input{live_status.tex}
+
+We also tested whether FlipScout can bring significant cost-saving while maintaining
+a good GEPA score. To measure savings, we replayed recorded GEPA runs and
+let FlipScout re-test 60 of 300 questions per edit. On HotpotQA, it cut
+projected search cost by 62\% and chose a prompt within 0.57~pp of the best
+recorded validation score on average. On a mix of HotpotQA and GSM8K
+\citep{cobbe2021gsm8k}, it saved 57\% and the gap was 0.67~pp
+(Figure~\ref{fig:tradeoff}). We call this gap \emph{finalist regret}.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{HotpotQA}&\multicolumn{4}{c}{Mixed HotpotQA/GSM8K}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Policy&Recall&Regret&Test&Cost&Recall&Regret&Test&Cost\\
+\midrule
+Full validation&100&0.00&60.00&100&100&0.00&72.83&100\\
+Uniform random&20&1.93&60.00&38&20&1.56&71.33&44\\
+FlipScout&33&0.57&59.33&38&29&0.67&71.50&43\\
+Bayesian residual risk&41&1.23&---&41&41&0.56&---&47\\
+Tool agent (V3)&42&0.63&61.00&70&37&0.78&71.50&90\\
+\bottomrule
+\end{tabular}
+\caption{Replay on two runs per benchmark. Recall is the percentage of flips found.
+Regret is the gap to the best recorded validation score, in percentage points.
+Cost is projected search cost as a percentage of full validation. Test accuracy (\%)
+uses the first draw only. A dash indicates a missing test score.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/cost_regret.pdf}
+\caption{Projected cost and finalist regret on recorded prompts.
+Farther left means cheaper search. Lower means a smaller gap to the best prompt.
+Each point averages repeated samples from two runs.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\subsection{Ablations and alternative samplers}
+\label{sec:ablations}
+In our attempt to find a great sampler, we tested many alternative samplers. This also 
+allowed us to test how important finding the flips is. Each sampler below carries over
+the parent's scores on the questions it chooses to skip.
+
+\paragraph{Random sampling.} We replaced FlipScout's volatility ranking
+with uniform random selection. On HotpotQA,
+random sampling found 20\% of flips and FlipScout found 33\%. Ranking by
+volatility also brought the chosen prompt closer to the best one on both
+benchmarks (Table~\ref{tab:main}).
+
+\paragraph{Adaptive surprise.} For each edited prompt, this sampler ranks
+questions by combining volatility with how unusual the parent's score was.
+Let $b_i$ be the inherited score (0 or 1), $m_i$ the estimated fraction of
+correct answers, and $v_i$ the volatility from Section~3. The priority is
+\[
+A_i=\tfrac12 v_i+\tfrac12|m_i-b_i|.
+\]
+A question that most prompts miss moves up the ranking if the parent got it
+right. After the random retests, the sampler fills its remaining slots with
+the highest $A_i$. 
+
+\paragraph{Bayesian sampling.} This sampler uses earlier answers and the number
+of edits since the last retest to estimate the chance that the inherited score
+is wrong. Let $\mu_i$ and $V_i$ be the posterior mean and variance of that
+probability for question $i$. The priority is
+\[
+B_i=\mu_i+4\,\frac{V_i^2}{\mu_i(1-\mu_i)}.
+\]
+The first term favors scores likely to be wrong. The second favors questions
+whose answers would reduce uncertainty about future flips. The sampler chooses
+the highest $B_i$ first and can stop once the remaining questions have little
+total value. 
+
+\paragraph{Language-model selection.} We let an agent read the prompt edit
+and earlier answers before choosing questions. In HotpotQA replay, it found
+more flips than FlipScout (42\% versus 33\%), but the two chose prompts of
+similar quality. In hosted search, the agent cost about twice as much as
+FlipScout (Table~\ref{tab:hosted}).
+
+
+
+\subsection{Racing and parent selection}
+\label{sec:racing}
+Racing stops testing a new prompt when its answers suggest it will lose
+to the best prompt so far. But a losing prompt may still get a question
+right that every other prompt misses. Our hybrid keeps the race's winner
+and retests volatile questions on the losing prompt so GEPA can better
+decide whether to edit it next.
+
+\begin{table}[tb]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & \shortstack{Calls\\(\% of full)} & \shortstack{Winner\\match (\%)} & Parent TV\\
+\midrule
+Full validation & 100.0 & 100.0 & 0.000\\
+FlipScout & 45.3 & 54.0 & 0.225\\
+Racing & 39.1 & 83.5 & 0.486\\
+Hybrid & 56.7 & 83.5 & 0.203\\
+\bottomrule
+\end{tabular}
+\caption{Racing in replay on four local runs. Winner match is agreement with full
+validation. Parent TV is the average distance between parent-selection
+probabilities at each step. Zero means they match full validation.}
+\label{tab:race}
+\end{table}
+
+In replay on four local runs, racing picked the full-validation winner in
+83.5\% of draws, up from 54.0\% for FlipScout. The hybrid kept the same
+83.5\% winner agreement and brought the chances of choosing each parent
+closer to full validation. Those extra checks raised the share of validation
+calls used from 39.1\% to 56.7\% of full validation
+(Table~\ref{tab:race}). In live search, racing and the hybrid each tried
+14.75 prompts per run, compared with 22.25 for FlipScout. Checking a losing
+prompt helped GEPA recognize potential parents in replay, but left fewer
+calls to explore new prompts in live search.
+
+\section{Discussion and Limitations}
+The clearest result was that retesting fewer questions let GEPA explore more
+prompts. In a live evaluation, FlipScout evaluated 15.75 prompts per run and
+selected prompts with the highest mean test accuracy (61.33\%). Even random
+sampling let GEPA try 15.00 prompts and reach 60.33\% accuracy, compared with
+8.00 prompts and 59.50\% for full validation (Table~\ref{tab:hosted}). These
+results suggest that trying more edits can help GEPA find a better prompt, and 
+samplers that enable this can find better final prompts. 
+
+A main limitations of our research is that FlipScout still missed about two thirds of the HotpotQA flips. When
+it misses a flip, later prompts may inherit this wrong score. We tested whether
+an LLM could potentially do better at selecting validation tasks, as it can read the edit and trajectories. 
+Indeed, an LLM found more flips than FlipScout (42\% versus 33\%), but still its selected prompt was slightly farther
+from the best recorded validation score on average (Table~\ref{tab:main}).
+An open question is whether we can leverage an LLM together with a sampler like
+FlipScout to increase the number of flips found while maintaining the lower cost, which
+allows for broader search. 
+
+\section{Conclusion}
+With FlipScout, GEPA evaluated nearly twice as many prompts under the same
+question-answering budget in both live HotpotQA studies. FlipScout reuses the
+parent's scores and spends most of its validation on questions that earlier prompts
+sometimes got right and sometimes got wrong. Mean test accuracy rose by 1.58
+percentage points locally and 1.83 points in hosted runs. 
+
+The recorded HotpotQA runs show why the choice of questions matters. At the
+same validation budget, FlipScout selected prompts within 0.57 percentage points of
+the best recorded validation score on average, compared with 1.93 points for
+random sampling. Evaluating those same prompts with FlipScout cut projected
+search cost by 62\% relative to full validation. In live search, GEPA spent the
+saved calls trying more edits. A next step is to compare FlipScout and full
+validation across more independent runs with the same dollar budget, counting
+both the cost of writing edits and the cost of testing them.
+
+\section*{Author Contributions}
+Velissarios Christodoulou built and tested FlipScout and the alternative samplers, namely Bayesian and
+LLM-based samplers. He ran the experiments on fixed GEPA trajectories and the live
+runs using a hosted LLM comparing these samplers. 
+
+Luan Minh Dang built the early-stopping methods and hybrids. He used recorded runs to test whether stopping early
+changed which prompt won or which prompts GEPA was likely to edit next. He also
+compared all four methods in live local runs. 
+
+Both authors worked on the final report. 
+
+\bibliography{references}
+\newpage
+\appendix
+\section{A FlipScout Retest, Step by Step}
+\label{app:prompts}
+In one HotpotQA run, GEPA edited a prompt and FlipScout retested the edited
+prompt on 120 of 300 questions. Here is what happened on one of them.
+
+\paragraph{What did GEPA edit?} The rewrite prompt asked GEPA to
+``Preserve the requirement to return only the short answer.'' GEPA changed
+just the final sentence of the instruction:
+
+\smallskip\noindent\textit{Before:} ``Return only the short answer, without explanation.''\par
+\smallskip\noindent\textit{After:} ``Return only the exact numerical value or short phrase that matches the gold answer precisely, without any additional text or explanation.''\par
+
+\paragraph{What did the model answer?} Both prompts received the same passages
+and question: ``Which school is older, Dartmouth College or Cornell University?''
+The reference answer, used only for scoring, was ``Dartmouth College.''
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Prompt & Model answer & Score\\
+\midrule
+Before edit & Dartmouth College is older. & 0\\
+After edit & Dartmouth College & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why did the retest matter?} Both answers named the correct school.
+Scoring by normalized exact match gave the first answer a 0 because it included
+the extra words ``is older.'' If FlipScout had skipped this question, the edited
+prompt would have inherited that 0. Retesting let FlipScout record the 1 it
+observed. On the 180 questions it skipped, it carried over the parent's scores.
+
+\smallskip\noindent{\small Hosted HotpotQA run, seed 52. GEPA edited prompt 12
+to produce prompt 13.}
+
+\end{document}

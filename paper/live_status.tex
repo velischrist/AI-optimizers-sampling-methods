@@ -1,0 +1,17 @@
+\begin{table}[tb]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Prompts & Test (\%) & Search (\$)\\
+\midrule
+Full & 8.00 & 59.50 & 0.522\\
+Random & 15.00 & 60.33 & 0.617\\
+FlipScout & 15.75 & 61.33 & 0.615\\
+Bayesian & 15.00 & 59.25 & 0.548\\
+Tool agent & 14.50 & 60.00 & 1.246\\
+\bottomrule
+\end{tabular}
+\caption{Hosted HotpotQA search with Qwen3-14B and a limit of 3,000 task calls. Means include all four seeds, including one where the agent stopped early. Search cost uses common token prices and includes selector charges.}
+\label{tab:hosted}
+\end{table}
