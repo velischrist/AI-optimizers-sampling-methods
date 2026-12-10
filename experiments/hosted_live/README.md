@@ -33,6 +33,8 @@ python -c 'from validation_sampling.maintained_agent import verify_runtime; prin
 
 The agent inspects purchased evidence in a network-isolated container and has up to eight turns per child. A valid selection contains 96 discretionary items alongside 24 random exploration items. An invalid selection ends that endpoint.
 
+The default request reservation uses a conservative UTF-8 byte count. To use the original token-based estimates, install `tokenizers` and set `FLIPSCOUT_QWEN_TOKENIZER` to the historical Qwen tokenizer JSON before freezing the study. The runner checks its SHA-256 (`aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4`) and records the estimator in the frozen protocol.
+
 ## Run a new experiment
 
 Set `OPENROUTER_API_KEY` in the shell for hosted model calls. The frozen endpoints request `qwen/qwen3-14b` through DeepInfra FP8 priority serving, and `anthropic/claude-opus-5.5` for the agent. Availability and pricing depend on the provider at run time.

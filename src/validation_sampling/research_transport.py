@@ -8,7 +8,9 @@ batch's allowance midway through evaluation. No credentials enter logs.
 from contextlib import contextmanager
 from functools import lru_cache
 import fcntl
+import hashlib
 import json
+import os
 from pathlib import Path
 import threading
 import time
@@ -21,25 +23,36 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+QWEN_TOKENIZER_SHA256 = "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+RESERVATION_PRICES = Path(__file__).resolve().parents[2] / "data/hosted/reservation_prices.json"
+
+
 @lru_cache(maxsize=1)
 def _qwen_tokenizer():
-    path = Path(__file__).resolve().parents[1]/'runs/agentic_research_20261201/qwen3_tokenizer.json'
-    if not path.exists():
+    path = os.environ.get("FLIPSCOUT_QWEN_TOKENIZER")
+    if not path:
         return None
+    data = Path(path).read_bytes()
+    if hashlib.sha256(data).hexdigest() != QWEN_TOKENIZER_SHA256:
+        raise ValueError("The supplied Qwen tokenizer differs from the frozen study.")
     from tokenizers import Tokenizer
-    return Tokenizer.from_file(str(path))
+    return Tokenizer.from_buffer(data)
+
+
+def reservation_mode():
+    return QWEN_TOKENIZER_SHA256 if _qwen_tokenizer() is not None else "utf8_bytes"
 
 
 def load_prices(path=None):
-    root = Path(__file__).resolve().parents[1]/'runs/agentic_research_20261201'
-    raw = json.loads(Path(path or root/'model_catalog.json').read_text())
+    bounds = json.loads(RESERVATION_PRICES.read_bytes())
+    if path is None:
+        return bounds
+    raw = json.loads(Path(path).read_bytes())
     prices = {x['id']: x['pricing'] for x in raw['data']} if 'data' in raw else raw
-    override = root/'reservation_prices.json'
-    if override.exists():
-        for model, bounds in json.loads(override.read_text()).items():
-            p = prices.setdefault(model, {})
-            for key, bound in bounds.items():
-                p[key] = str(max(float(p.get(key) or 0), float(bound)))
+    for model, costs in bounds.items():
+        model_prices = prices.setdefault(model, {})
+        for key, bound in costs.items():
+            model_prices[key] = str(max(float(model_prices.get(key) or 0), float(bound)))
     return prices
 
 

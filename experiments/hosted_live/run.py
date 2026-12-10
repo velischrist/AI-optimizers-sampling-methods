@@ -29,7 +29,7 @@ import numpy as np
 from validation_sampling import maintained_agent_v2, reconstruction_sampler_v3
 from validation_sampling.change_sampler import purchased_history
 from validation_sampling.research_sampler import ObservationStore, sample_candidate
-from validation_sampling.research_transport import BudgetedClient, BudgetExceeded, BudgetLedger
+from validation_sampling.research_transport import BudgetedClient, BudgetExceeded, BudgetLedger, reservation_mode
 from validation_sampling.uncertainty_bayes import BayesianValueSampler
 
 if __package__:
@@ -113,6 +113,7 @@ def manifest():
     return dict(
         version=8,
         implementation="flipscout-companion",
+        request_reservation_estimator=reservation_mode(),
         arms=ARMS,
         seeds=SEEDS,
         task=TASK,
