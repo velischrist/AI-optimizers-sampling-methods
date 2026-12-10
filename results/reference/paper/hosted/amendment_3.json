@@ -1,0 +1,20 @@
+{
+  "amendment": 3,
+  "reason": "DeepInfra rate-limit interruptions exhausted eight short retries; first full arm spent $0.581 at 3014 task executions, approaching $0.65 guard before the 4000 target.",
+  "timing": "After four seed-51 arms began; no agent arm or held-out audit had begun. No test performance used.",
+  "changes": [
+    "Common task-execution ceiling 3000 for every arm and seed",
+    "On Qwen HTTP 429, six groups of eight logged attempts with 45-second waits",
+    "Restore saved task and proposer observations using exact logical-call identity; preserve paid outcomes and costs, including unused overrun as research overhead"
+  ],
+  "unchanged": [
+    "models",
+    "fixture",
+    "seeds",
+    "selection policies",
+    "sample sizes",
+    "dollar caps",
+    "held-out audit"
+  ],
+  "scope": "This hosted block is a 3000-call comparison, distinct from the completed 4000-call local pilot."
+}

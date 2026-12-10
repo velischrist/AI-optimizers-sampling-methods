@@ -1,0 +1,6 @@
+{
+  "amendment": 2,
+  "reason": "Agent harness reserves attempts times request bound. Retain one selector attempt to avoid inflating Opus reservations when adding task-provider retries.",
+  "timing": "Before any agent search started; no held-out audit read.",
+  "change": "Selector attempts=1; task attempts=8; model, prompts, sample count, seed and caps unchanged."
+}

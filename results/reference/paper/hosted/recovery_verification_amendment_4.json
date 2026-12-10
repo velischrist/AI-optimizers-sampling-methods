@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "run": "bayes_s52",
+      "completed_candidate_prefix": 12,
+      "exact_matching_fields": [
+        "candidate_id",
+        "parent_id",
+        "prompt",
+        "prompt_sha256",
+        "edge_sha256",
+        "observed",
+        "scores",
+        "provenance",
+        "iteration"
+      ],
+      "validation_cost_matches_tolerance": 1e-12
+    },
+    {
+      "run": "random_s53",
+      "completed_candidate_prefix": 10,
+      "exact_matching_fields": [
+        "candidate_id",
+        "parent_id",
+        "prompt",
+        "prompt_sha256",
+        "edge_sha256",
+        "observed",
+        "scores",
+        "provenance",
+        "iteration"
+      ],
+      "validation_cost_matches_tolerance": 1e-12
+    },
+    {
+      "run": "volatility_s53",
+      "completed_candidate_prefix": 15,
+      "exact_matching_fields": [
+        "candidate_id",
+        "parent_id",
+        "prompt",
+        "prompt_sha256",
+        "edge_sha256",
+        "observed",
+        "scores",
+        "provenance",
+        "iteration"
+      ],
+      "validation_cost_matches_tolerance": 1e-12
+    }
+  ],
+  "note": "Checkpoint timing/accounting differs on replay; observations, purchases, prompts, ancestry, and iteration indices match exactly."
+}

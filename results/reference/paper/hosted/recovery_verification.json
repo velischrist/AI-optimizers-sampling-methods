@@ -1,0 +1,22 @@
+[
+  {
+    "run": "full_s51",
+    "completed_candidates_compared": 8,
+    "exact_match": true
+  },
+  {
+    "run": "random_s51",
+    "completed_candidates_compared": 10,
+    "exact_match": true
+  },
+  {
+    "run": "volatility_s51",
+    "completed_candidates_compared": 0,
+    "exact_match": true
+  },
+  {
+    "run": "bayes_s51",
+    "completed_candidates_compared": 2,
+    "exact_match": true
+  }
+]
